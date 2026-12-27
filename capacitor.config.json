@@ -1,0 +1,9 @@
+{
+  "appId": "com.wholesalefamily.ecosystem",
+  "appName": "Wholesale Family",
+  "webDir": "web-bundle",
+  "server": {"androidScheme": "https", "iosScheme": "capacitor"},
+  "ios": {"contentInset": "automatic", "preferredContentMode": "mobile"},
+  "android": {"allowMixedContent": false},
+  "plugins": {"LocalNotifications": {"smallIcon": "ic_stat_icon_config_sample", "iconColor": "#0071e3"}}
+}

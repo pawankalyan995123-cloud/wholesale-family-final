@@ -1,0 +1,301 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Wholesale Family — Installation & Backend</title><style>
+:root{--bg:#f3f6fb;--text:#18253b;--blue:#006cd8}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 system-ui,-apple-system,Segoe UI,sans-serif}aside{position:fixed;inset:0 auto 0 0;width:280px;overflow:auto;background:#10233e;padding:25px 18px;color:#fff}aside strong{font-size:24px;display:block;line-height:1.2;margin-bottom:20px}aside a{display:block;color:#c6dafa;text-decoration:none;font-size:13px;line-height:1.5;padding:9px;border-bottom:1px solid #ffffff12}aside a:hover{background:#ffffff12;border-radius:8px}main{max-width:1120px;margin-left:280px;padding:45px 55px 100px}h1{font-size:42px;line-height:1.15;letter-spacing:-1.5px}h2{font-size:27px;margin-top:55px;padding:24px 0 10px;border-top:1px solid #cfdae9;scroll-margin-top:20px}h3{font-size:20px;margin-top:30px}p,li{max-width:90ch}li{padding:4px 0}li::marker{color:#006cd8;font-weight:700}code{font:13px ui-monospace,Consolas,monospace;background:#e7edf5;padding:3px 5px;border-radius:5px;overflow-wrap:anywhere}pre{position:relative;overflow:auto;padding:22px;background:#11223b;color:#e5efff;border-radius:14px;line-height:1.6}pre code{background:none;padding:0;color:inherit;overflow-wrap:normal}pre button{float:right;background:#2e547d;color:#fff;border:0;border-radius:7px;padding:6px 10px;cursor:pointer}blockquote{margin:24px 0;background:#fff1ce;border-left:5px solid #e6a32b;padding:16px 22px;border-radius:0 12px 12px 0}blockquote p{margin:0}table{display:block;overflow:auto;border-collapse:collapse;background:#fff;width:100%;font-size:14px;border-radius:12px}td,th{padding:12px 15px;border:1px solid #dce3ed;text-align:left;min-width:130px}th{background:#e5eefb}a{color:var(--blue)}hr{display:none}.tools{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.tools button{background:#006cd8;border:0;border-radius:8px;padding:12px 16px;color:white;cursor:pointer}.tag{color:#4374a8;letter-spacing:2px;text-transform:uppercase;font-size:12px;font-weight:bold}.notice{background:#fff;padding:20px 24px;border:1px solid #d5e0ef;border-radius:15px}.done{display:inline-block;background:#e5f6ed;color:#157344;padding:3px 10px;border-radius:8px;font-size:12px}input[type=checkbox]{width:18px;height:18px;vertical-align:middle;margin-right:8px}@media(max-width:850px){aside{position:relative;width:auto;max-height:260px}main{margin:0;padding:24px}h1{font-size:33px}}@media print{aside,.tools,pre button,input[type=checkbox]{display:none}main{margin:0;padding:0;max-width:none}body{background:#fff;font-size:11px}h2{break-before:page}pre{white-space:pre-wrap;background:#eee;color:#111}a{color:#111}}
+</style></head><body><aside><strong>Wholesale<br>Family</strong><div class="tag">Installation handbook · v3.4.0</div><a href="#what-changed">What changed</a><a href="#safe-update-do-this-before-changing-devices">Safe update — do this before changing devices</a><a href="#windows-keep-the-working-batdesktop-shortcut-workflow">Windows — keep the working BAT/desktop shortcut workflow</a><a href="#android-source-and-unsigned-release">Android — source and unsigned release</a><a href="#iphone-native-source-not-a-pwa-replacement">iPhone — native source, not a PWA replacement</a><a href="#enable-rose-on-only-the-intended-device">Enable Rose on only the intended device</a><a href="#keyboard-first-telugu-entry">Keyboard-first Telugu entry</a><a href="#preserved-safeguards">Preserved safeguards</a><a href="#acceptance-checklist-before-relying-on-the-update">Acceptance checklist before relying on the update</a><a href="#final-results">Final results</a><a href="#what-the-browser-tests-cover">What the browser tests cover</a><a href="#sql011-safety-checks">SQL011 safety checks</a><a href="#preserved-files">Preserved files</a><a href="#android-lint-warnings-retained-not-suppressed">Android lint warnings retained, not suppressed</a><a href="#unsigned-android-artifact">Unsigned Android artifact</a><a href="#evidence-in-the-complete-source-package">Evidence in the complete source package</a><a href="#not-performed-acceptance-still-required">Not performed / acceptance still required</a></aside><main><div class="tag">Windows · Android · iPhone · Shared backend</div><div class="tools"><button onclick="window.print()">Print / save guide as PDF</button><button onclick="resetProgress()">Reset progress checkboxes</button></div><div class="notice">Follow the numbered steps in order. Your API keys, Apple credentials, Google tokens and real backups stay private. Checkboxes are saved only in this browser when browser storage is available.</div><h1 id="wholesale-family-340-rose-family-keyboard-first-commands">Wholesale Family 3.4.0 — Rose Family + keyboard-first commands</h1>
+
+<p><strong>Start here for this release.</strong> Shared Windows/Android/iPhone source, native build <strong>9</strong>. This is an in-place update to the existing Wholesale Family project, not a new shop, replacement database, POS system or PWA-only substitute. Older version-specific guides are retained for historical setup details; this document overrides their version numbers, microphone-navigation instructions and dashboard-sync descriptions.</p>
+
+<h2 id="what-changed">What changed</h2>
+
+<ul>
+<li>Additional <strong>Rose Family</strong> design: burgundy <code>#4F082F</code>, warm light background <code>#FFF8F8</code>, coordinated dark colors, grouped screens/sheets, clearer spacing and local bundled fonts. Studio Glass, Ember, Teal and Classic remain selectable. No automatic switch to Rose.</li>
+<li>Four fixed phone tabs: <strong>Home · Trade · Accounts · More</strong>. Shortcuts remain customizable separately and cannot replace these tabs. Desktop has grouped navigation and shortcuts.</li>
+<li>Separate <strong>Enter command</strong> action opens an editable, focused text area. Type or start <strong>your keyboard's own microphone</strong>, check/correct the words, then explicitly choose <strong>Interpret</strong>. Pressing Enter inserts a newline; it does not interpret or save.</li>
+<li>Same existing missing-field completion → review → explicit Save. Recognized names, quantities and units stay in the draft. Unsent input text and unfinished interpreted drafts are local to the current device/member/shop scope.</li>
+<li>Dashboard: Simple / All widgets / End of day presets, drag handles, accessible Move Up/Down buttons, size selector, resize handles, hide and restore. Figures still come from actual shop records, never design-demo numbers.</li>
+<li>Dashboard arrangement is now <strong>device-local</strong>, including two phones using the same member. Existing legacy layout is used as a starting point when available; otherwise the simpler four-card layout is used. Later layout changes do not broadcast through member preferences. Admin's designer edits a selected member's arrangement <strong>on the current device</strong>, not a remote phone.</li>
+<li>Language remains member-specific and can sync. Ordinary labels show one selected UI language. The legacy Mixed setting uses concise Telugu controls; business names, phone-contact names, English/Telugu aliases and units are not renamed.</li>
+<li>Explicit Calendar access is in More → Organize and uses the same real reminders, pending orders and deliveries as the briefing.</li>
+</ul>
+
+<h2 id="safe-update-do-this-before-changing-devices">Safe update — do this before changing devices</h2>
+
+<ol>
+<li>On the working app, export your database/full bill backup. Preserve pending unsynced work and local-only files. Keep a copy outside the application folder.</li>
+<li>Keep the same shop/project, memberships, provider secrets, integration encryption master key, application ID and signing identities. <strong>Do not reset, initialize another shop, clear app data or uninstall to bypass an update/signature problem.</strong></li>
+<li>Close the working desktop app before replacing source. Extract this complete ZIP. Copy/merge the updated source into your existing project folder, preserving private setup files and backups. Do not replace a working <code>.env</code>, signing key, Android <code>local.properties</code>, or private credential with someone else's file.</li>
+<li>Check the installed <strong>backend migration level</strong>, not just the visible app version. Your latest reported devices were 3.2 and the later backend update was not confirmed. The existing backend has NOT been deployed or inspected remotely by this release.</li>
+<li>Apply only the missing ordered migrations in the <strong>same project's SQL Editor</strong>, after backup. See the table below. Do not run provisioning or recreate Auth users/shop IDs.</li>
+<li>Use the platform instructions below. First verify totals, stock, recent history, connections and permissions with non-sensitive checks. Keep the old package/backups for rollback planning; do not blindly downgrade after new transactions.</li>
+</ol>
+
+<h3 id="backend-selection">Backend selection</h3>
+
+<table>
+<thead>
+<tr>
+  <th>Confirmed existing backend</th>
+  <th>Additive SQL in this package</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>001–010 already applied</td>
+  <td><code>UPDATE_EXISTING_3_3.sql</code> (011 only)</td>
+</tr>
+<tr>
+  <td>001–009 already applied</td>
+  <td><code>UPDATE_EXISTING_3_2.sql</code> (010 then 011)</td>
+</tr>
+<tr>
+  <td>001–007 already applied</td>
+  <td><code>UPDATE_EXISTING_3_1.sql</code> (008, 009, 010, 011)</td>
+</tr>
+<tr>
+  <td>001–004 already applied</td>
+  <td><code>UPDATE_EXISTING_3_0.sql</code> (005 through 011)</td>
+</tr>
+<tr>
+  <td>Unknown or partially applied</td>
+  <td>Inspect first; use <code>supabase/migrations/</code> to apply only missing migrations in numeric order. Do not guess from app version.</td>
+</tr>
+</tbody>
+</table>
+
+<p><code>supabase-schema.sql</code> includes 001–011 for a genuinely new installation, <strong>not permission to initialize/overwrite your existing shop</strong>. Migration011 only adds the Rose value to the existing protected appearance functions. It does not edit financial snapshots, change IDs, disable RLS, add a service key to clients or permit members to change appearance. The existing human-review message policy remains in force.</p>
+
+<p>A backend at010 needs only SQL011 for this new theme; no Edge Function logic changed from3.3.1. If your backend is older, follow <code>REPAIR_AND_INSTALL_3_3.md</code> and the existing guarded <code>Deploy-3-3-Backend.bat</code> for the required functions after checking the same shop and SQL level. Do not rotate an existing integration master key. Legacy deployment-script text may mention010; the additional011 requirement above is authoritative for3.4.</p>
+
+<h2 id="windows-keep-the-working-batdesktop-shortcut-workflow">Windows — keep the working BAT/desktop shortcut workflow</h2>
+
+<p>The complete folder includes <strong><code>Install-Windows-Desktop-App-Icon.bat</code></strong>, <code>Open-Wholesale-Family.bat</code> and the existing repair/check launchers unchanged. Run the installation BAT in the complete extracted/merged folder, then open its desktop app shortcut. This launches the Electron desktop app, not a website-only substitute. Keep its existing identity/data location.</p>
+
+<p>For developers with Node22.12+:</p>
+
+<div class="codehilite">
+<pre><span></span><code>npm ci
+npm run build:web
+npm run desktop
+</code></pre>
+</div>
+
+<p><code>npm run build:windows</code> builds the Windows installer on a suitably configured Windows machine. A large prebuilt EXE/runtime is intentionally not included in this bounded source package. Setup/dependency download needs internet; bundled app assets and fonts do not require a font CDN. Live cloud/AI/message/Drive functions naturally need their configured network services.</p>
+
+<h2 id="android-source-and-unsigned-release">Android — source and unsigned release</h2>
+
+<p>The separate <code>Wholesale-Family-3.4.0-Android-UNSIGNED.apk</code>, when supplied with this release, is <strong>not install-ready</strong>. Sign with your existing original signing key before updating. A differently signed APK cannot safely update the existing installation. Do not uninstall/clear data as a workaround.</p>
+
+<p>Build from this complete source with Node22.12+, JDK21 and Android SDK36:</p>
+
+<div class="codehilite">
+<pre><span></span><code>npm ci
+npm run native:sync
+python scripts/configure-native.py
+cd android
+./gradlew assembleRelease :app:lintRelease
+</code></pre>
+</div>
+
+<p>Windows uses <code>gradlew.bat</code>. Install Pillow for the native-icon configuration script. Configure your own Android SDK path; no SDK, private key or build cache is bundled. Package ID stays <code>com.wholesalefamily.ecosystem</code>.</p>
+
+<h2 id="iphone-native-source-not-a-pwa-replacement">iPhone — native source, not a PWA replacement</h2>
+
+<p>The <code>ios/</code> Xcode project and <code>.github/workflows/build-apps.yml</code> remain included. The workflow builds a native unsigned <strong>device</strong> IPA on macOS and names it <code>Wholesale-Family-3.4.0-UNSIGNED.ipa</code>. No iPhone binary is built or signed by this Linux workspace. Run the workflow on your own repository or open the project on a Mac after <code>npm ci</code>, <code>npm run native:sync</code>, and <code>python scripts/configure-native.py</code>.</p>
+
+<p>Sign with your own Apple account/team using the established personal sideload workflow. Free Personal Team signing is subject to Apple's short validity/renewal and device/app limits. A prebuilt unsigned IPA cannot just be tapped to install. This release does not demonstrate your signing or physical iPhone compatibility. Keep the existing app/data; back up before changing its signing or application identity. See <code>PHONE_INSTALL_AND_CONNECTION_GUIDE_3_3.md</code> for the retained connection procedure, with this release's version/build substituted.</p>
+
+<h2 id="enable-rose-on-only-the-intended-device">Enable Rose on only the intended device</h2>
+
+<ol>
+<li>Use the authorized Admin app/profile. Ordinary member devices cannot gain Admin rights by choosing an Admin photo or entering a local PIN.</li>
+<li>Open Settings → Admin / Appearance.</li>
+<li>Select <strong>This device only</strong>, a specific registered device, or deliberately a member default. Member defaults may affect that member's devices without an override, so select a <strong>named device</strong> for independent phones.</li>
+<li>Choose Rose Family; choose Light, Dark or System. Preview does not commit the change.</li>
+<li>Save, then verify the intended target. Leave the other phone unchanged. Cancel restores the previous appearance.</li>
+</ol>
+
+<p>Dashboard arrangement is separate: on each device, open Home → Arrange dashboard, change/preset/hide/restore/resize, then <strong>Save layout</strong>. No business record is deleted by hiding a card. Language and accessibility controls remain available to members. Clearing local app storage or replacing the device ID can lose device-local layouts/unfinished commands; they are not synced ledger records or a backup substitute.</p>
+
+<h2 id="keyboard-first-telugu-entry">Keyboard-first Telugu entry</h2>
+
+<ol>
+<li>Tap <strong>Enter command / వివరాలు చెప్పండి</strong>.</li>
+<li>Use Telugu on your existing phone keyboard. Tap the keyboard's mic yourself; dictate and stop using the keyboard's controls.</li>
+<li>Correct the editable text. Nothing is interpreted merely because you pause, finish dictation or press Enter.</li>
+<li>Tap <strong>Interpret / అర్థం చేసుకోండి</strong>. Complete only missing/unclear fields, review quantities/units/person/product, then explicitly Save.</li>
+</ol>
+
+<p>Example: <code>konugolu — Ramapuram — Ramulu — 50 boxlu — 250 kgs — 75 rupayalu</code>. Select the exact product and confirm whether250kg is total or per box and whether75 is ₹/kg. With <strong>total250kg</strong> and <strong>₹75/kg</strong>, the existing engine calculates5kg/box and <strong>₹18,750</strong>. No product, box weight, missing price or payment direction is silently invented. A sale command prepares the existing wholesale order/reservation flow, not a walk-in POS sale.</p>
+
+<p>The app <strong>cannot invoke your keyboard's microphone, control its Stop button, guarantee that the keyboard offers Telugu, or guarantee that iOS/Android actually shows a soft keyboard</strong>. Synchronous focus has been browser-tested; actual dictation, keyboard display/resizing and text accuracy require your device. Please record phone model, OS version, keyboard name/version, Telugu setting and app version for acceptance testing. These details are still unknown.</p>
+
+<p>The optional <strong>Use app voice instead</strong> is deliberately separate. It retains the previous pause-preserving/manual Stop flow, device/browser speech limitations and explicit financial Save. It is not started by the new command button. App speech and keyboard dictation are different paths. Device speech/keyboard services may require internet and have their own privacy policies; this app does not claim otherwise.</p>
+
+<h2 id="preserved-safeguards">Preserved safeguards</h2>
+
+<p>Financial engine/stock/reservations/GST/IDs/history; approval before financial AI writes; reasoned audited edits; conflict/pending-sync protection; authorized connections; masks for Admin PIN; contact warning and permission; exact confirmed contact links; save-unlinked; no address-book writes; optional AI providers; manual or reviewed per-message sending with Telugu/English Admin choice; backups and Drive workflows remain. There is no automatic message sending and no fake green multi-device online state.</p>
+
+<h2 id="acceptance-checklist-before-relying-on-the-update">Acceptance checklist before relying on the update</h2>
+
+<ul>
+<li>Verify your backed-up purchases, orders, stock, vendor/customer balances and historical IDs after update.</li>
+<li>Both same-member phones: change layout on one, reload both, confirm the other arrangement stays independent; test Admin device-targeted appearance separately.</li>
+<li>On each actual keyboard: type/dictate Telugu, pause, stop, edit, Interpret; missing-field completion; review; cancel. Save one authorized test transaction only if you intend it to become real shop data.</li>
+<li>Test Light/Dark/System, large font, safe areas, keyboard open/close and sheets on your physical Windows/Android/iPhone devices.</li>
+<li>Verify the real backend revision level, permitted roles, synchronization/conflicts, gateway credentials/credits, contact consent and optional provider setup. Automated mocks are not live service evidence.</li>
+<li>Read <code>TEST_REPORT_3_4.md</code> for measured verification and remaining limitations.</li>
+</ul>
+
+<hr />
+
+<h1 id="wholesale-family-340-verification-report">Wholesale Family 3.4.0 — verification report</h1>
+
+<p>Release under test: <strong>3.4.0 / native build9</strong>, existing project updated in place. These are measured local/source/build results, <strong>not a guarantee of no defects, a live deployment, physical-device dictation or signed-device installation</strong>.</p>
+
+<h2 id="final-results">Final results</h2>
+
+<table>
+<thead>
+<tr>
+  <th>Check</th>
+  <th>Measured result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Node business, preference, parser, connection, backup, dependency and PostgreSQL-engine tests</td>
+  <td><strong>156 passed, 0 failed, 0 skipped</strong></td>
+</tr>
+<tr>
+  <td>Complete Chromium browser regression suite</td>
+  <td><strong>76 passed, 0 failed, 0 skipped, 0 flaky</strong></td>
+</tr>
+<tr>
+  <td>Desktop Electron smoke, Linux/Xvfb</td>
+  <td><strong>PASS</strong>: launches actual Electron app, local-server load, Admin login, sandbox hides Node, safe IPC reports3.4.0, Settings renders</td>
+</tr>
+<tr>
+  <td>Self-contained web build and Capacitor Android/iOS asset sync</td>
+  <td><strong>PASS</strong></td>
+</tr>
+<tr>
+  <td>Edge Function type checking</td>
+  <td><strong>7 checked successfully</strong></td>
+</tr>
+<tr>
+  <td>Edge-rule tests</td>
+  <td><strong>5 passed, 0 failed</strong></td>
+</tr>
+<tr>
+  <td>Android app release assembly and release lint</td>
+  <td><strong>BUILD SUCCESSFUL</strong>; lint <strong>0 errors, 33 warnings</strong></td>
+</tr>
+<tr>
+  <td>Native content identity</td>
+  <td><strong>All47 bundled files</strong> match between final web bundle, Android APK assets and generated iOS assets</td>
+</tr>
+<tr>
+  <td>Native metadata</td>
+  <td>Android package unchanged; version3.4.0/build9. iOS source version3.4.0/build9</td>
+</tr>
+<tr>
+  <td>Android signature check</td>
+  <td>Expected unsigned result: <code>DOES NOT VERIFY — Missing META-INF/MANIFEST.MF</code>. Requires original signing key; not install-ready</td>
+</tr>
+<tr>
+  <td>Protected-source preservation audit</td>
+  <td><strong>40 files byte-identical</strong> to pre-update3.3.1 source, including financial/sync/parser/voice/integration engine files, all prior001–010 migrations, all7 Edge Function sources and all6 BAT files</td>
+</tr>
+<tr>
+  <td>Third-party dependency lock graph</td>
+  <td><strong>Unchanged</strong>; only root app version updated</td>
+</tr>
+</tbody>
+</table>
+
+<p>The Android verification command targeted <code>:app:assembleRelease :app:lintRelease</code>, which builds the app and its required libraries. In this2GB workspace the initial cold all-module build exhausted resources and a later low-metaspace attempt failed after app packaging. Final sequential app/lint verification passed with one worker,512MB Java heap,384MB metaspace, SerialGC and in-process Kotlin compilation. No application security check, lint rule or test was disabled. Separate browser/desktop verification avoids memory contention with Gradle. Earlier failed/interrupted attempts are not counted as final passes.</p>
+
+<h2 id="what-the-browser-tests-cover">What the browser tests cover</h2>
+
+<p>The original financial/UI regression suite remains, with expectations deliberately updated for the user-approved <strong>four-tab phone dock</strong>, separate command action, device-local dashboard layouts, shorter translated text and optional voice under its own disclosure. Assertions were not changed to permit financial writes without review.</p>
+
+<p>Additional3.4 tests cover:</p>
+
+<ul>
+<li>Rose in <strong>Telugu and English</strong>, <strong>Light and Dark</strong>, <strong>320/390/430px</strong> phone widths across19 routes, including read-only Calendar and grouped Trade.</li>
+<li>Four fixed phone tabs independent of shortcut order; working More/group links; no unsupported export toolbar on grouped/Calendar screens.</li>
+<li>Editable command focus on button activation; <strong>no app microphone invocation</strong>; no missing-field interpretation merely from typing or pressing Enter; local unsent-text retention across navigation and reload.</li>
+<li>Explicit Interpret opens the existing missing-field flow; the typed transcript is not a posted purchase.</li>
+<li>Simple / End of day / full layouts, save, reload, hide all, restore and member switching without business-data changes.</li>
+<li>Same-member independent browser contexts: financial records/language can sync through mocked authorized service responses while dashboard changes stay local. Admin device-targeted appearance remains separate.</li>
+<li>Desktop grouped rail, Rose System mode follows emulated OS changes, real-data phone preview and four-tab preview dock.</li>
+<li>Existing pointer drag, corner resize, keyboard move arrows, preview/cancel/save, stock/reservation calculations, GST, balances, confirmation/double-save, missing-field/packing math, contact linking, message review and sync/conflict protections.</li>
+<li>Offline shell reload after cache installation, locally bundled Telugu/Rose fonts and native bridge mocks. No design-demo amounts were injected into production UI.</li>
+</ul>
+
+<p>The width matrix confirms no page-width overflow for the tested routes. It is not a claim that every possible long real name, browser, font scale or physical soft keyboard has been tested. Main content now uses measured connection-header height so translated headings do not sit underneath the status strip. Keyboard visibility handling uses VisualViewport and device resize heuristics; real-device acceptance is still required.</p>
+
+<h2 id="sql011-safety-checks">SQL011 safety checks</h2>
+
+<p>PostgreSQL-engine tests apply migration011 twice and confirm:</p>
+
+<ul>
+<li>Existing <code>shop_state</code> revision and financial JSON are unchanged.</li>
+<li>Rose is accepted only through the existing authorized Admin appearance paths.</li>
+<li>Ordinary members cannot save Rose/member appearance or device appearance.</li>
+<li>Unknown theme values and stale preference revisions remain rejected.</li>
+<li>Admin can save Rose to the intended registered device override.</li>
+<li>Existing RLS/revocation/access checks and reviewed-message policy remain in the combined001–011 schema.</li>
+</ul>
+
+<p>These are PostgreSQL fixtures with minimal Auth/Storage setup, not an observation of your hosted project's migration level or privileges. No SQL was run on your live shop.</p>
+
+<h2 id="preserved-files">Preserved files</h2>
+
+<p><code>verification/family-3-4/preservation.json</code> lists all40 byte-identical files and their integrity digests. The audited set includes:</p>
+
+<ul>
+<li><code>core.js</code>, <code>store.js</code>, <code>business.js</code>, <code>cloud.js</code>, <code>backup.js</code>, <code>export.js</code>.</li>
+<li>Existing short-command draft/parser, manual speech, AI, voice, integration rules and integration UI.</li>
+<li>All prior migrations001–010 and existing Edge Function sources.</li>
+<li>All6 existing Windows/root BAT launchers, including <code>Install-Windows-Desktop-App-Icon.bat</code>.</li>
+</ul>
+
+<p>The new layout store changes local presentation settings only. It is not put in the shared business JSON or financial sync queue. Legacy member dashboard preferences remain readable as a first-device starting point for compatibility; new arrangement saves never invoke <code>save_member_preferences</code>.</p>
+
+<h2 id="android-lint-warnings-retained-not-suppressed">Android lint warnings retained, not suppressed</h2>
+
+<p>The final report has33 warnings, mostly template/resource/icon issues and newer-tool/dependency advisories: permission ordering, data-extraction-rule guidance, redundant/unused template resources, launcher/round-icon shapes, duplicate images, splash-density inconsistencies, and newer Gradle/AndroidX versions. The frozen third-party graph was not upgraded as part of a visual/command-flow change. The exact report is included in <code>verification/family-3-4/android-lint.txt</code>. Prior3.3.1 had32 warnings; tooling now reports an additional advisory. Zero lint errors does not mean zero warnings or absence of all security risks.</p>
+
+<h2 id="unsigned-android-artifact">Unsigned Android artifact</h2>
+
+<p><code>Wholesale-Family-3.4.0-Android-UNSIGNED.apk</code></p>
+
+<ul>
+<li>Size: <strong>6,961,935 bytes</strong>.</li>
+<li>SHA-256: <code>9b42f42ae102fa3c134a25c499ef3557a63606c3e1d7d744ed575deddec4ed28</code>.</li>
+<li>Package: <code>com.wholesalefamily.ecosystem</code>; version3.4.0; versionCode9.</li>
+<li>No private signing key is present. Use your original signing identity for an update; do not uninstall/clear data to get around a signature mismatch.</li>
+</ul>
+
+<h2 id="evidence-in-the-complete-source-package">Evidence in the complete source package</h2>
+
+<p><code>verification/family-3-4/</code> contains the final Node/browser/desktop summaries, native sync/build output, Edge checks/tests, Android lint text, expected unsigned-signature result, preservation audit, native-file identity audit and screenshots of actual empty-shop UI. Empty financial values in screenshots are real zero values from a test profile, not sample trading data.</p>
+
+<p>Fonts are local and include their OFL licenses: bundled Noto Sans Telugu plus Commissioner and Crimson Pro from the Google Fonts repository. No font CDN is required at runtime. Local fonts and system fallbacks do not establish that an OS supports Telugu dictation.</p>
+
+<h2 id="not-performed-acceptance-still-required">Not performed / acceptance still required</h2>
+
+<ul>
+<li>No physical Windows, Android or iPhone interaction; no keyboard/OS speech recording quality test. The exact user's phones, OS versions, keyboards and app builds remain unknown.</li>
+<li>No claim that code can launch/control the keyboard microphone or its Stop action. A synchronous focused textarea is verified in Chromium; actual iOS/Android soft keyboard behavior is unverified.</li>
+<li>No macOS/Xcode device build, Apple signing/sideload/renewal, signed Android installation or new Windows installer binary. Native iOS source and workflows are included; Electron was smoke-tested on Linux, not on a physical Windows machine.</li>
+<li>No remote repository push, hosted backend migration/function deployment, real multi-device shop synchronization, provider credit/key validation, real AI inference, real contact import, message sending or Drive upload. Related test services/plugins were mocked explicitly.</li>
+<li>No live records were loaded or changed. No provider/service key or original signing key is supplied. Existing secrets/connections must be retained by the shop Admin.</li>
+<li>No blanket bug-free claim. Follow <code>START_HERE_3_4.md</code> for backups, exact migration selection, original signing identity and real-device acceptance before relying on this release.</li>
+</ul>
+</main><script>
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+document.querySelectorAll('pre').forEach(pre=>{const b=document.createElement('button');b.textContent='Copy';b.onclick=async()=>{const text=pre.querySelector('code')?.textContent||pre.textContent.replace(/^Copy/,'');try{await navigator.clipboard.writeText(text);b.textContent='Copied'}catch{const a=document.createElement('textarea');a.value=text;document.body.append(a);a.select();document.execCommand('copy');a.remove();b.textContent='Copied'}setTimeout(()=>b.textContent='Copy',1500)};pre.prepend(b)});
+document.querySelectorAll('ol > li').forEach((li,i)=>{const c=document.createElement('input');c.type='checkbox';c.setAttribute('aria-label','Mark step completed');c.checked=store.get('wholesale-guide-3-4-'+i)==='yes';c.onchange=()=>store.set('wholesale-guide-3-4-'+i,c.checked?'yes':'no');li.prepend(c)});
+function resetProgress(){document.querySelectorAll('ol > li input[type=checkbox]').forEach((c,i)=>{c.checked=false;store.set('wholesale-guide-3-4-'+i,'no')})}
+</script></body></html>

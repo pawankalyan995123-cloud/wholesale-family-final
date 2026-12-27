@@ -1,0 +1,208 @@
+{
+  "baseline": "3.3.1 pre-redesign source snapshot",
+  "unchangedProtectedFiles": [
+    {
+      "file": "js/core.js",
+      "unchanged": true,
+      "sha256": "d9fdbb5ef1ffd1940dd0d652f3da941b1b0955cfdee4a32790dabb511d99b602"
+    },
+    {
+      "file": "js/store.js",
+      "unchanged": true,
+      "sha256": "93d81f928117196999c7e092119b2a42f5ea3cc6af17b0b73bb8f35e64451264"
+    },
+    {
+      "file": "js/business.js",
+      "unchanged": true,
+      "sha256": "8b48dcca401f61cceaadd35b86a353553a018db082be49862ad0b94db24ad58f"
+    },
+    {
+      "file": "js/cloud.js",
+      "unchanged": true,
+      "sha256": "cef022c0ea1a21832109daa777fd540763b2ac117ccfea487c2876148c130536"
+    },
+    {
+      "file": "js/backup.js",
+      "unchanged": true,
+      "sha256": "6294101d6a3fa0f4b0879acdb68e54314a4f70520df6eddf7dae86276c1a1bc7"
+    },
+    {
+      "file": "js/export.js",
+      "unchanged": true,
+      "sha256": "bd97df4bbc7237060dfa6461afe3f9919408cce64b21db02ea6bebb4a0267a92"
+    },
+    {
+      "file": "js/command-draft.js",
+      "unchanged": true,
+      "sha256": "a29e2da060d8d554d664ad757021de049b1a3d7b91908515d8916889f15dd2c6"
+    },
+    {
+      "file": "js/manual-speech.js",
+      "unchanged": true,
+      "sha256": "b9ad73923f635f7a3d5c9920e064e9c557327e5d205c187835de2d1fa74c7bb5"
+    },
+    {
+      "file": "js/ai.js",
+      "unchanged": true,
+      "sha256": "dc656084882532d10c93f1e7de85bb31caaf2d1d278658e9c990fc42c3ab3191"
+    },
+    {
+      "file": "js/integration-rules.js",
+      "unchanged": true,
+      "sha256": "e0c123ef632d0c0c3639d460c70b58e5f6ef1d31a1904053e0dbac3cca74c854"
+    },
+    {
+      "file": "js/integrations-ui.js",
+      "unchanged": true,
+      "sha256": "09ad05d0384cd05a352b608fd3ce0b18597f0f68f305616f0bec9e8b7c04a719"
+    },
+    {
+      "file": "js/voice.js",
+      "unchanged": true,
+      "sha256": "5d81b16f761b705095b8c4b7f713bd594bc105fafea036f1c09f49c181781a39"
+    },
+    {
+      "file": "supabase/migrations/001_core.sql",
+      "unchanged": true,
+      "sha256": "c7b100fb517ed112e6c0019a9bdd4cafa333e08818a06d59a5540606f67680f3"
+    },
+    {
+      "file": "supabase/migrations/002_realtime.sql",
+      "unchanged": true,
+      "sha256": "776104df8d85a90e2cc596d586eba6d87aa7d92331d9cc4c3fd8f5953b1f5f8a"
+    },
+    {
+      "file": "supabase/migrations/009_controlled_edits_appearance.sql",
+      "unchanged": true,
+      "sha256": "45d9a68d172a4a485d5732a0d86e54b1e8f2225e0faab8c17a50fecb073db265"
+    },
+    {
+      "file": "supabase/migrations/006_dashboard_design.sql",
+      "unchanged": true,
+      "sha256": "1172273b1ba20ccad89eaf20cb9b7a38a110c53f5e06345510b28ca4c7e31f9f"
+    },
+    {
+      "file": "supabase/migrations/005_device_link_service_permissions.sql",
+      "unchanged": true,
+      "sha256": "e328d2f95af8c1910a3222d2ed6fd993e6d6b23312e256ebd2c82e9303012155"
+    },
+    {
+      "file": "supabase/migrations/003_correction_review.sql",
+      "unchanged": true,
+      "sha256": "0a2f80d6bb2c91c2054ee0d84d40a129b49f5a0bd9b3f81605e2b1c8e49e3c82"
+    },
+    {
+      "file": "supabase/migrations/008_integrations_contacts_messages.sql",
+      "unchanged": true,
+      "sha256": "52a4222520f958bf73f7376b07c5a3856b7e4f133dada7ab7dcd722abf649ab9"
+    },
+    {
+      "file": "supabase/migrations/007_ideas.sql",
+      "unchanged": true,
+      "sha256": "8e4c5bdc644eb6a9149d38fc1cb720f6c52b15566d08938c50fc29b003dee24b"
+    },
+    {
+      "file": "supabase/migrations/004_profiles_devices_preferences.sql",
+      "unchanged": true,
+      "sha256": "ab30ee3ed0d4242020303991268e1eb82ae9869c349bbc40fee6f12d1e38780a"
+    },
+    {
+      "file": "supabase/migrations/010_reviewed_message_policy.sql",
+      "unchanged": true,
+      "sha256": "5484fee42643ea3f605302eff30b45ebb7827069e5d1690099a368f628708025"
+    },
+    {
+      "file": "supabase/functions/device-link/index.ts",
+      "unchanged": true,
+      "sha256": "be06c4c6ed1438d01785a8692611f4c5e1622945d74cab617e8a515b8c3eeef1"
+    },
+    {
+      "file": "supabase/functions/drive-backup/index.ts",
+      "unchanged": true,
+      "sha256": "d1a3b32eaf4145eb7cc62b8a4a0ce6cec8b091ea0761b9f910a113a891f1ac01"
+    },
+    {
+      "file": "supabase/functions/activity-messages/index.ts",
+      "unchanged": true,
+      "sha256": "ba55e0df392778b0e34fe2fb58852a96aeaa3f1acbc49470e469a109266b7f3f"
+    },
+    {
+      "file": "supabase/functions/integration-admin/index.ts",
+      "unchanged": true,
+      "sha256": "80c923f8bd74f9eb1325742aa6f8f5896169c3529b03f2f5e7ee25056715b9d1"
+    },
+    {
+      "file": "supabase/functions/document-extract/index.ts",
+      "unchanged": true,
+      "sha256": "229e6980629cf8f3d2ad269bda5993695c6bb5d9f02aae739f0e65ccba013e73"
+    },
+    {
+      "file": "supabase/functions/claude-agent/index.ts",
+      "unchanged": true,
+      "sha256": "20374ce4123c602af40b473929a05cb82c5a22c673cbaf9e374a0283aa7a6052"
+    },
+    {
+      "file": "supabase/functions/_shared/http.ts",
+      "unchanged": true,
+      "sha256": "62374237cb6e9b64c8413bf9319de903056724615d366aeb5b9f38951112bd65"
+    },
+    {
+      "file": "supabase/functions/_shared/tools.ts",
+      "unchanged": true,
+      "sha256": "7e3987afc53caf8f8daee11c4ee8f50f72de88bbcdd5f832543c9536d738be2d"
+    },
+    {
+      "file": "supabase/functions/_shared/whatsapp-policy.ts",
+      "unchanged": true,
+      "sha256": "69981e95dc207813292e3588668166ca3b6e83322baac6669851e36b87d1883d"
+    },
+    {
+      "file": "supabase/functions/_shared/integrations.ts",
+      "unchanged": true,
+      "sha256": "4830f9134a4dfa802455eda1a610ac8907645e621594513b5ba6d94327b044db"
+    },
+    {
+      "file": "supabase/functions/_shared/message-policy.ts",
+      "unchanged": true,
+      "sha256": "f9a9243a72145a0e7b66ba61fe50135cf0b01a3303215122c2425b7ebe66239f"
+    },
+    {
+      "file": "supabase/functions/system-health/index.ts",
+      "unchanged": true,
+      "sha256": "5dc10b6a46d22931204491174fc14f409f971a9ae7a4fee5d372f5046cb05e6f"
+    },
+    {
+      "file": "Deploy-3-3-Backend.bat",
+      "unchanged": true,
+      "sha256": "a42109abe21ba7f2d5a167fdf4701522d40cc8a1c0b9ce1476613c9bf6bb5eec"
+    },
+    {
+      "file": "Open-Wholesale-Family.bat",
+      "unchanged": true,
+      "sha256": "3bba886f44784758faa0113703c7317e71fa5cc2a56b365df1c000ebcc680ed8"
+    },
+    {
+      "file": "Deploy-3-2-Backend.bat",
+      "unchanged": true,
+      "sha256": "d554a67db7c3dd1bfacc6d0990a007cc88555bc61d90e0cdcacc48fbb9d56541"
+    },
+    {
+      "file": "Install-Windows-Desktop-App-Icon.bat",
+      "unchanged": true,
+      "sha256": "1dc88b577e2e8233a99be562ccc7469abad31fa0d17c754229930ba6ff84d827"
+    },
+    {
+      "file": "SETUP-BACKEND.bat",
+      "unchanged": true,
+      "sha256": "0196df16d7f2cd81b406a91cb2fb39bd836c958431462fd4e6506ca1bded4d45"
+    },
+    {
+      "file": "Check-Windows-Requirements.bat",
+      "unchanged": true,
+      "sha256": "0212de5e1a602421c7a122dc6edd3145ec729f9404db1e53203a858aa0c802de"
+    }
+  ],
+  "thirdPartyDependencyGraphUnchanged": true,
+  "newMigration": "011_rose_family_appearance.sql",
+  "remoteDeploymentPerformed": false
+}

@@ -1,0 +1,41 @@
+[WebServer] 127.0.0.1 - - [07/Dec/2026 00:38:43] "GET / HTTP/1.1" 200 -
+
+Running 1 test using 1 worker
+
+[WebServer] 127.0.0.1 - - [07/Dec/2026 00:38:44] "GET / HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [07/Dec/2026 00:38:44] "GET /css/style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [07/Dec/2026 00:38:44] "GET /css/redesign.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [07/Dec/2026 00:38:44] "GET /css/ecosystem.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [07/Dec/2026 00:38:44] "GET /css/workspace.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [07/Dec/2026 00:38:44] "GET /js/native.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [07/Dec/2026 00:38:44] "GET /js/app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [07/Dec/2026 00:38:44] "GET /js/connection-status.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [07/Dec/2026 00:38:44] "GET /js/integrations-ui.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [07/Dec/2026 00:38:44] "GET /js/entry-tools.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [07/Dec/2026 00:38:44] "GET /js/ideas.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [07/Dec/2026 00:38:44] "GET /js/dashboard.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [07/Dec/2026 00:38:44] "GET /js/redesign.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [07/Dec/2026 00:38:44] "GET /js/ui-language.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [07/Dec/2026 00:38:44] "GET /js/ux.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [07/Dec/2026 00:38:44] "GET /js/business.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [07/Dec/2026 00:38:44] "GET /js/backup.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [07/Dec/2026 00:38:44] "GET /js/export.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [07/Dec/2026 00:38:44] "GET /js/core.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [07/Dec/2026 00:38:44] "GET /js/cloud.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [07/Dec/2026 00:38:44] "GET /js/store.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [07/Dec/2026 00:38:44] "GET /js/i18n.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [07/Dec/2026 00:38:44] "GET /js/ai.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [07/Dec/2026 00:38:44] "GET /js/integration-rules.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [07/Dec/2026 00:38:44] "GET /js/redesign-language.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [07/Dec/2026 00:38:44] "GET /js/preferences.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [07/Dec/2026 00:38:44] "GET /js/vendor/fflate.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [07/Dec/2026 00:38:44] "GET /js/vendor/supabase.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [07/Dec/2026 00:38:44] "GET /js/voice.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [07/Dec/2026 00:38:44] "GET /sw.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [07/Dec/2026 00:38:44] "GET /fonts/NotoSansTelugu.ttf HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [07/Dec/2026 00:38:44] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [07/Dec/2026 00:38:44] "GET /manifest.webmanifest HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [07/Dec/2026 00:38:44] "GET /icon.svg HTTP/1.1" 200 -
+  ✓  1 tests/browser/app.spec.js:6:1 › all 14 routes render without browser errors (629ms)
+
+  1 passed (1.7s)

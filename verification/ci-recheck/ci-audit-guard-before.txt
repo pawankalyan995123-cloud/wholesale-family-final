@@ -1,0 +1,138 @@
+TAP version 13
+# Subtest: CI gives Playwright sole ownership of the browser-test server (no legacy kill trap)
+not ok 1 - CI gives Playwright sole ownership of the browser-test server (no legacy kill trap)
+  ---
+  duration_ms: 2.697817
+  location: '/home/user/wholesale-ecosystem/tests/ci-workflow.test.js:9:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /run: npm run test:browser/. Input:
+    
+    'name: Test wholesale ecosystem\n' +
+      'on:\n' +
+      '  workflow_dispatch:\n' +
+      '  push:\n' +
+      '    branches: [main]\n' +
+      'permissions:\n' +
+      '  contents: read\n' +
+      'jobs:\n' +
+      '  checks:\n' +
+      '    runs-on: ubuntu-latest\n' +
+      '    steps:\n' +
+      '      - uses: actions/checkout@v4\n' +
+      '      - uses: actions/setup-node@v4\n' +
+      '        with:\n' +
+      "          node-version: '22'\n" +
+      '          cache: npm\n' +
+      '      - uses: actions/setup-python@v5\n' +
+      '        with:\n' +
+      "          python-version: '3.x'\n" +
+      '      - run: npm ci\n' +
+      '      - run: npm test\n' +
+      '      - run: npm run build:web\n' +
+      '      - run: npx playwright install --with-deps chromium\n' +
+      '      - run: |\n' +
+      '          python3 -m http.server 5173 --bind 0.0.0.0 &\n' +
+      '          SERVER_PID=$!\n' +
+      '          trap "kill $SERVER_PID" EXIT\n' +
+      '          npm run test:browser\n' +
+      '      - uses: denoland/setup-deno@v2\n' +
+      '        with:\n' +
+      '          deno-version: v2.x\n' +
+      '      - run: deno check supabase/functions/*/index.ts\n' +
+      '      - run: deno test --allow-env tests/edge\n'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    name: Test wholesale ecosystem
+    on:
+      workflow_dispatch:
+      push:
+        branches: [main]
+    permissions:
+      contents: read
+    jobs:
+      checks:
+        runs-on: ubuntu-latest
+        steps:
+          - uses: actions/checkout@v4
+          - uses: actions/setup-node@v4
+            with:
+              node-version: '22'
+              cache: npm
+          - uses: actions/setup-python@v5
+            with:
+              python-version: '3.x'
+          - run: npm ci
+          - run: npm test
+          - run: npm run build:web
+          - run: npx playwright install --with-deps chromium
+          - run: |
+              python3 -m http.server 5173 --bind 0.0.0.0 &
+              SERVER_PID=$!
+              trap "kill $SERVER_PID" EXIT
+              npm run test:browser
+          - uses: denoland/setup-deno@v2
+            with:
+              deno-version: v2.x
+          - run: deno check supabase/functions/*/index.ts
+          - run: deno test --allow-env tests/edge
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wholesale-ecosystem/tests/ci-workflow.test.js:10:10)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:796:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+    node:internal/test_runner/harness:255:12
+    node:internal/process/task_queues:140:7
+    AsyncResource.runInAsyncScope (node:async_hooks:206:9)
+    AsyncResource.runMicrotask (node:internal/process/task_queues:137:8)
+  ...
+# Subtest: browser server readiness uses the same HTTP address as browser navigation
+ok 2 - browser server readiness uses the same HTTP address as browser navigation
+  ---
+  duration_ms: 0.238089
+  ...
+# Subtest: CI requires a fresh managed server instead of silently reusing another process
+ok 3 - CI requires a fresh managed server instead of silently reusing another process
+  ---
+  duration_ms: 373.682266
+  ...
+# Subtest: readiness fix does not hide browser failures with retries or a shell success fallback
+ok 4 - readiness fix does not hide browser failures with retries or a shell success fallback
+  ---
+  duration_ms: 0.409024
+  ...
+# Subtest: CI prepares Python and Chromium before the managed-server browser tests
+not ok 5 - CI prepares Python and Chromium before the managed-server browser tests
+  ---
+  duration_ms: 0.388508
+  location: '/home/user/wholesale-ecosystem/tests/ci-workflow.test.js:37:1'
+  failureType: 'testCodeFailure'
+  error: 'actions/setup-python@ must precede browser tests'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/wholesale-ecosystem/tests/ci-workflow.test.js:40:12)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:796:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+    Test.postRun (node:internal/test_runner/test:889:19)
+    Test.run (node:internal/test_runner/test:835:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 3
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 829.320072

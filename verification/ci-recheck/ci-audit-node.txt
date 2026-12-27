@@ -1,0 +1,794 @@
+
+> wholesale-ecosystem@3.3.0 test
+> node --test tests/*.test.js
+
+TAP version 13
+# Subtest: full ZIP backup round trip validates database checksum
+ok 1 - full ZIP backup round trip validates database checksum
+  ---
+  duration_ms: 20.361478
+  type: 'test'
+  ...
+# Subtest: tampered database backup rejected before restore
+ok 2 - tampered database backup rejected before restore
+  ---
+  duration_ms: 3.497445
+  type: 'test'
+  ...
+# Subtest: backup missing manifest rejected
+ok 3 - backup missing manifest rejected
+  ---
+  duration_ms: 0.588993
+  type: 'test'
+  ...
+# Subtest: GST splits ₹1000 at 18% into 90 CGST + 90 SGST
+ok 4 - GST splits ₹1000 at 18% into 90 CGST + 90 SGST
+  ---
+  duration_ms: 1.535514
+  type: 'test'
+  ...
+# Subtest: interstate tax is IGST only; invalid rate rejected
+ok 5 - interstate tax is IGST only; invalid rate rejected
+  ---
+  duration_ms: 0.37834
+  type: 'test'
+  ...
+# Subtest: GST OFF ignores requested tax; ON snapshots tax in bill balance
+ok 6 - GST OFF ignores requested tax; ON snapshots tax in bill balance
+  ---
+  duration_ms: 92.536165
+  type: 'test'
+  ...
+# Subtest: purchase return reduces stock and payable; refund is separate money movement
+ok 7 - purchase return reduces stock and payable; refund is separate money movement
+  ---
+  duration_ms: 1.467009
+  type: 'test'
+  ...
+# Subtest: customer return increases stock and reduces customer receivable
+ok 8 - customer return increases stock and reduces customer receivable
+  ---
+  duration_ms: 2.105369
+  type: 'test'
+  ...
+# Subtest: cannot return more than original quantity or unavailable inventory
+ok 9 - cannot return more than original quantity or unavailable inventory
+  ---
+  duration_ms: 0.454126
+  type: 'test'
+  ...
+# Subtest: daily recurring reminder creates one next task, not duplicates
+ok 10 - daily recurring reminder creates one next task, not duplicates
+  ---
+  duration_ms: 0.49945
+  type: 'test'
+  ...
+# Subtest: monthly recurrence clamps Jan 31 to Feb 28
+ok 11 - monthly recurrence clamps Jan 31 to Feb 28
+  ---
+  duration_ms: 0.244672
+  type: 'test'
+  ...
+# Subtest: CI gives Playwright sole ownership of the browser-test server (no legacy kill trap)
+ok 12 - CI gives Playwright sole ownership of the browser-test server (no legacy kill trap)
+  ---
+  duration_ms: 1.092989
+  type: 'test'
+  ...
+# Subtest: browser server readiness uses the same HTTP address as browser navigation
+ok 13 - browser server readiness uses the same HTTP address as browser navigation
+  ---
+  duration_ms: 0.183764
+  type: 'test'
+  ...
+# Subtest: CI requires a fresh managed server instead of silently reusing another process
+ok 14 - CI requires a fresh managed server instead of silently reusing another process
+  ---
+  duration_ms: 456.167898
+  type: 'test'
+  ...
+# Subtest: readiness fix does not hide browser failures with retries or a shell success fallback
+ok 15 - readiness fix does not hide browser failures with retries or a shell success fallback
+  ---
+  duration_ms: 0.332432
+  type: 'test'
+  ...
+# Subtest: CI prepares Python and Chromium before the managed-server browser tests
+ok 16 - CI prepares Python and Chromium before the managed-server browser tests
+  ---
+  duration_ms: 0.181539
+  type: 'test'
+  ...
+# Subtest: cloud two-client polling sees committed shared data
+ok 17 - cloud two-client polling sees committed shared data
+  ---
+  duration_ms: 26.300655
+  type: 'test'
+  ...
+# Subtest: stale revision preserves draft instead of overwriting remote data
+ok 18 - stale revision preserves draft instead of overwriting remote data
+  ---
+  duration_ms: 2.059559
+  type: 'test'
+  ...
+# Subtest: network failure persists pending draft; reconnect flushes once
+ok 19 - network failure persists pending draft; reconnect flushes once
+  ---
+  duration_ms: 1.338905
+  type: 'test'
+  ...
+# Subtest: reload cloud deliberately discards conflict draft
+ok 20 - reload cloud deliberately discards conflict draft
+  ---
+  duration_ms: 0.983695
+  type: 'test'
+  ...
+# Subtest: unresolved persisted draft is not automatically replayed on login
+ok 21 - unresolved persisted draft is not automatically replayed on login
+  ---
+  duration_ms: 1.919146
+  type: 'test'
+  ...
+# Subtest: securely cached connection can restart offline without losing draft or overwriting a remote revision
+ok 22 - securely cached connection can restart offline without losing draft or overwriting a remote revision
+  ---
+  duration_ms: 1.613994
+  type: 'test'
+  ...
+# Subtest: 50×25×54 = 1250kg and ₹67,500
+ok 23 - 50×25×54 = 1250kg and ₹67,500
+  ---
+  duration_ms: 1.697925
+  type: 'test'
+  ...
+# Subtest: fractional quantities round currency
+ok 24 - fractional quantities round currency
+  ---
+  duration_ms: 0.284349
+  type: 'test'
+  ...
+# Subtest: purchase adds stock and initial payment once
+ok 25 - purchase adds stock and initial payment once
+  ---
+  duration_ms: 1.359773
+  type: 'test'
+  ...
+# Subtest: subsequent vendor payments and advances
+ok 26 - subsequent vendor payments and advances
+  ---
+  duration_ms: 14.176214
+  type: 'test'
+  ...
+# Subtest: order reserves and delivery deducts only once
+ok 27 - order reserves and delivery deducts only once
+  ---
+  duration_ms: 2.330455
+  type: 'test'
+  ...
+# Subtest: cancel releases reserve once; terminal statuses cannot change
+ok 28 - cancel releases reserve once; terminal statuses cannot change
+  ---
+  duration_ms: 1.191824
+  type: 'test'
+  ...
+# Subtest: initial + later customer payments reconcile
+ok 29 - initial + later customer payments reconcile
+  ---
+  duration_ms: 1.10517
+  type: 'test'
+  ...
+# Subtest: reject insufficient inventory without mutation
+ok 30 - reject insufficient inventory without mutation
+  ---
+  duration_ms: 0.234457
+  type: 'test'
+  ...
+# Subtest: reject negative and zero purchase inputs
+ok 31 - reject negative and zero purchase inputs
+  ---
+  duration_ms: 0.645353
+  type: 'test'
+  ...
+# Subtest: reject malformed dates/overpayment
+ok 32 - reject malformed dates/overpayment
+  ---
+  duration_ms: 0.551383
+  type: 'test'
+  ...
+# Subtest: reject unknown party for payment
+ok 33 - reject unknown party for payment
+  ---
+  duration_ms: 0.222846
+  type: 'test'
+  ...
+# Subtest: expense requires positive amount and title
+ok 34 - expense requires positive amount and title
+  ---
+  duration_ms: 0.40163
+  type: 'test'
+  ...
+# Subtest: movement reference idempotency
+ok 35 - movement reference idempotency
+  ---
+  duration_ms: 0.308643
+  type: 'test'
+  ...
+# Subtest: Telugu punctuation does not generate fake numeric zeroes
+ok 36 - Telugu punctuation does not generate fake numeric zeroes
+  ---
+  duration_ms: 0.72888
+  type: 'test'
+  ...
+# Subtest: Telugu numerals recognized
+ok 37 - Telugu numerals recognized
+  ---
+  duration_ms: 0.321697
+  type: 'test'
+  ...
+# Subtest: future payment becomes tomorrow reminder for any vendor
+ok 38 - future payment becomes tomorrow reminder for any vendor
+  ---
+  duration_ms: 0.394208
+  type: 'test'
+  ...
+# Subtest: missing purchase data asks question, not guessed defaults
+ok 39 - missing purchase data asks question, not guessed defaults
+  ---
+  duration_ms: 0.148154
+  type: 'test'
+  ...
+# Subtest: empty Telugu name does not match every stock query
+ok 40 - empty Telugu name does not match every stock query
+  ---
+  duration_ms: 0.179374
+  type: 'test'
+  ...
+# Subtest: CSV handles quoted commas and escaped quotes
+ok 41 - CSV handles quoted commas and escaped quotes
+  ---
+  duration_ms: 0.321257
+  type: 'test'
+  ...
+# Subtest: CSV rejects malformed rows and quotes
+ok 42 - CSV rejects malformed rows and quotes
+  ---
+  duration_ms: 0.150826
+  type: 'test'
+  ...
+# Subtest: CSV prevents spreadsheet formula execution and uses UTF8 BOM
+ok 43 - CSV prevents spreadsheet formula execution and uses UTF8 BOM
+  ---
+  duration_ms: 0.454448
+  type: 'test'
+  ...
+# Subtest: historical import preserves dates and does not fake opening stock
+ok 44 - historical import preserves dates and does not fake opening stock
+  ---
+  duration_ms: 0.627742
+  type: 'test'
+  ...
+# Subtest: invalid historical batch is atomic
+ok 45 - invalid historical batch is atomic
+  ---
+  duration_ms: 0.260116
+  type: 'test'
+  ...
+# Subtest: archive is read-only and preserves accounting history
+ok 46 - archive is read-only and preserves accounting history
+  ---
+  duration_ms: 0.371358
+  type: 'test'
+  ...
+# Subtest: backup round trip and validation
+ok 47 - backup round trip and validation
+  ---
+  duration_ms: 1.461875
+  type: 'test'
+  ...
+# Subtest: settings never persists gateway secret
+ok 48 - settings never persists gateway secret
+  ---
+  duration_ms: 0.231252
+  type: 'test'
+  ...
+# Subtest: audit attributes actions to owner
+ok 49 - audit attributes actions to owner
+  ---
+  duration_ms: 0.199729
+  type: 'test'
+  ...
+# Subtest: backup rejects HTML masquerading as a numeric amount
+ok 50 - backup rejects HTML masquerading as a numeric amount
+  ---
+  duration_ms: 0.451022
+  type: 'test'
+  ...
+# Subtest: shared widget data uses authoritative balance functions, no NaN or made-up metrics
+ok 51 - shared widget data uses authoritative balance functions, no NaN or made-up metrics
+  ---
+  duration_ms: 16.28128
+  type: 'test'
+  ...
+# Subtest: every widget supports all canonical sizes with shared real and preview markup
+ok 52 - every widget supports all canonical sizes with shared real and preview markup
+  ---
+  duration_ms: 1.621642
+  type: 'test'
+  ...
+# Subtest: mobile microphone always owns the middle slot regardless of user pin order
+ok 53 - mobile microphone always owns the middle slot regardless of user pin order
+  ---
+  duration_ms: 0.25343
+  type: 'test'
+  ...
+# Subtest: get-stream requests the published pump 3.0 range compatible with locked pump
+ok 54 - get-stream requests the published pump 3.0 range compatible with locked pump
+  ---
+  duration_ms: 0.792061
+  type: 'test'
+  ...
+# Subtest: glob requests published path-scurry 3.0 range compatible with locked package
+ok 55 - glob requests published path-scurry 3.0 range compatible with locked package
+  ---
+  duration_ms: 0.134591
+  type: 'test'
+  ...
+# Subtest: release version change preserves the complete original third-party lock graph
+ok 56 - release version change preserves the complete original third-party lock graph
+  ---
+  duration_ms: 1.558794
+  type: 'test'
+  ...
+# Subtest: Excel export is a valid OOXML ZIP, with Telugu and numeric cells
+ok 57 - Excel export is a valid OOXML ZIP, with Telugu and numeric cells
+  ---
+  duration_ms: 9.27901
+  type: 'test'
+  ...
+# Subtest: Excel text is escaped and cannot become an executable formula
+ok 58 - Excel text is escaped and cannot become an executable formula
+  ---
+  duration_ms: 8.508326
+  type: 'test'
+  ...
+# Subtest: Excel tables have frozen bold headers, readable column widths and filters
+ok 59 - Excel tables have frozen bold headers, readable column widths and filters
+  ---
+  duration_ms: 4.87672
+  type: 'test'
+  ...
+# Subtest: CSV keeps union columns, Telugu, escaped headers and numeric negative cash
+ok 60 - CSV keeps union columns, Telugu, escaped headers and numeric negative cash
+  ---
+  duration_ms: 1.667196
+  type: 'test'
+  ...
+# Subtest: idea validation escapes neither data nor schema; title, state, limits validated
+ok 61 - idea validation escapes neither data nor schema; title, state, limits validated
+  ---
+  duration_ms: 1.758621
+  type: 'test'
+  ...
+# Subtest: offline ideas survive repository restart with stable IDs and separate shop scopes
+ok 62 - offline ideas survive repository restart with stable IDs and separate shop scopes
+  ---
+  duration_ms: 2.332715
+  type: 'test'
+  ...
+# Subtest: idea retries reuse original UUID and base revision, preserving conflict drafts
+ok 63 - idea retries reuse original UUID and base revision, preserving conflict drafts
+  ---
+  duration_ms: 0.557228
+  type: 'test'
+  ...
+# Subtest: phone normalization handles explicit country codes, Indian ten digits and rejects short numbers
+ok 64 - phone normalization handles explicit country codes, Indian ten digits and rejects short numbers
+  ---
+  duration_ms: 1.131822
+  type: 'test'
+  ...
+# Subtest: native contacts are normalized/deduplicated without importing villages or creating financial parties
+ok 65 - native contacts are normalized/deduplicated without importing villages or creating financial parties
+  ---
+  duration_ms: 1.956768
+  type: 'test'
+  ...
+# Subtest: contact search supports manual names, partial tokens and numbers but returns suggestions only
+ok 66 - contact search supports manual names, partial tokens and numbers but returns suggestions only
+  ---
+  duration_ms: 0.38281
+  type: 'test'
+  ...
+# Subtest: Telugu and English preferred messages interpolate only saved facts
+ok 67 - Telugu and English preferred messages interpolate only saved facts
+  ---
+  duration_ms: 0.499185
+  type: 'test'
+  ...
+# Subtest: even legacy automatic opt-in cannot bypass human review
+ok 68 - even legacy automatic opt-in cannot bypass human review
+  ---
+  duration_ms: 0.24334
+  type: 'test'
+  ...
+# Subtest: Admin theme tuning uses bounded values; personal appearance bypass rejected
+ok 69 - Admin theme tuning uses bounded values; personal appearance bypass rejected
+  ---
+  duration_ms: 0.69928
+  type: 'test'
+  ...
+# Subtest: native contacts compatibility patch guards iOS18 limited access and is idempotent
+ok 70 - native contacts compatibility patch guards iOS18 limited access and is idempotent
+  ---
+  duration_ms: 1.562151
+  type: 'test'
+  ...
+# Subtest: speech prefers a matching enhanced OS voice, never a wrong language
+ok 71 - speech prefers a matching enhanced OS voice, never a wrong language
+  ---
+  duration_ms: 1.000965
+  type: 'test'
+  ...
+# Subtest: cloud indicators separate authorization, sync, pending, offline and stale verification
+ok 72 - cloud indicators separate authorization, sync, pending, offline and stale verification
+  ---
+  duration_ms: 1.133739
+  type: 'test'
+  ...
+# Subtest: appearance is Admin-only; language and dashboard remain personal
+ok 73 - appearance is Admin-only; language and dashboard remain personal
+  ---
+  duration_ms: 1.335009
+  type: 'test'
+  ...
+# Subtest: four themes and both modes are valid
+ok 74 - four themes and both modes are valid
+  ---
+  duration_ms: 0.36508
+  type: 'test'
+  ...
+# Subtest: invalid color and widget layouts are rejected
+ok 75 - invalid color and widget layouts are rejected
+  ---
+  duration_ms: 0.320064
+  type: 'test'
+  ...
+# Subtest: layout reorder is non-mutating; personal vs targeted device values stay separate
+ok 76 - layout reorder is non-mutating; personal vs targeted device values stay separate
+  ---
+  duration_ms: 1.215531
+  type: 'test'
+  ...
+# Subtest: legacy wide layouts normalize without losing ordering, Large is canonical
+ok 77 - legacy wide layouts normalize without losing ordering, Large is canonical
+  ---
+  duration_ms: 0.812765
+  type: 'test'
+  ...
+# Subtest: accessibility remains personal and display/system themes remain Admin-only
+ok 78 - accessibility remains personal and display/system themes remain Admin-only
+  ---
+  duration_ms: 0.414366
+  type: 'test'
+  ...
+# Subtest: SQL installs and schema reruns idempotently
+ok 79 - SQL installs and schema reruns idempotently
+  ---
+  duration_ms: 18.64471
+  type: 'test'
+  ...
+# Subtest: anonymous cannot read private shop data
+ok 80 - anonymous cannot read private shop data
+  ---
+  duration_ms: 5.152532
+  type: 'test'
+  ...
+# Subtest: uninvited authenticated user sees zero shops and cannot write
+ok 81 - uninvited authenticated user sees zero shops and cannot write
+  ---
+  duration_ms: 12.329163
+  type: 'test'
+  ...
+# Subtest: owner cannot initialize; admin can atomically initialize
+ok 82 - owner cannot initialize; admin can atomically initialize
+  ---
+  duration_ms: 15.727894
+  type: 'test'
+  ...
+# Subtest: stale revision is rejected, preventing overwritten owner changes
+ok 83 - stale revision is rejected, preventing overwritten owner changes
+  ---
+  duration_ms: 5.553278
+  type: 'test'
+  ...
+# Subtest: nonadmin cannot alter business/owner settings
+ok 84 - nonadmin cannot alter business/owner settings
+  ---
+  duration_ms: 1.739136
+  type: 'test'
+  ...
+# Subtest: direct authenticated table writes rejected; only RPC works
+ok 85 - direct authenticated table writes rejected; only RPC works
+  ---
+  duration_ms: 1.326667
+  type: 'test'
+  ...
+# Subtest: bad financial amounts rejected server-side
+ok 86 - bad financial amounts rejected server-side
+  ---
+  duration_ms: 3.138559
+  type: 'test'
+  ...
+# Subtest: audit revision attributed from signed user membership, not request body
+ok 87 - audit revision attributed from signed user membership, not request body
+  ---
+  duration_ms: 2.497466
+  type: 'test'
+  ...
+# Subtest: AI safety cap allows 100 calls then denies further calls
+ok 88 - AI safety cap allows 100 calls then denies further calls
+  ---
+  duration_ms: 69.347345
+  type: 'test'
+  ...
+# Subtest: private file RLS restricts upload path to membership shop
+ok 89 - private file RLS restricts upload path to membership shop
+  ---
+  duration_ms: 3.22214
+  type: 'test'
+  ...
+# Subtest: server rejects mismatched purchase math independently of browser
+ok 90 - server rejects mismatched purchase math independently of browser
+  ---
+  duration_ms: 2.623779
+  type: 'test'
+  ...
+# Subtest: server rejects orphaned payment references
+ok 91 - server rejects orphaned payment references
+  ---
+  duration_ms: 1.624275
+  type: 'test'
+  ...
+# Subtest: server validates a complete goods-return snapshot
+ok 92 - server validates a complete goods-return snapshot
+  ---
+  duration_ms: 3.926568
+  type: 'test'
+  ...
+# Subtest: ordinary owner cannot rewrite an existing purchase
+ok 93 - ordinary owner cannot rewrite an existing purchase
+  ---
+  duration_ms: 2.534968
+  type: 'test'
+  ...
+# Subtest: server rejects inventory below reserved quantity
+ok 94 - server rejects inventory below reserved quantity
+  ---
+  duration_ms: 2.57784
+  type: 'test'
+  ...
+# Subtest: correction migration reruns and a member can append a pending request
+ok 95 - correction migration reruns and a member can append a pending request
+  ---
+  duration_ms: 52.113206
+  type: 'test'
+  ...
+# Subtest: member cannot resolve or delete correction requests through direct RPC
+ok 96 - member cannot resolve or delete correction requests through direct RPC
+  ---
+  duration_ms: 6.136952
+  type: 'test'
+  ...
+# Subtest: admin may record documented correction review through RPC
+ok 97 - admin may record documented correction review through RPC
+  ---
+  duration_ms: 2.56025
+  type: 'test'
+  ...
+# Subtest: 004 migration installs twice without replacing records and expands profiles safely
+ok 98 - 004 migration installs twice without replacing records and expands profiles safely
+  ---
+  duration_ms: 42.019671
+  type: 'test'
+  ...
+# Subtest: server blocks member appearance changes even through direct RPC
+ok 99 - server blocks member appearance changes even through direct RPC
+  ---
+  duration_ms: 2.849377
+  type: 'test'
+  ...
+# Subtest: member language and layout save independently of the shared snapshot
+ok 100 - member language and layout save independently of the shared snapshot
+  ---
+  duration_ms: 4.788865
+  type: 'test'
+  ...
+# Subtest: Admin targeted preference changes do not affect other profiles; member may change language afterward
+ok 101 - Admin targeted preference changes do not affect other profiles; member may change language afterward
+  ---
+  duration_ms: 5.067855
+  type: 'test'
+  ...
+# Subtest: members cannot modify another profile or silently overwrite a stale preference revision
+ok 102 - members cannot modify another profile or silently overwrite a stale preference revision
+  ---
+  duration_ms: 2.297617
+  type: 'test'
+  ...
+# Subtest: server rejects duplicate widgets and invalid theme names
+ok 103 - server rejects duplicate widgets and invalid theme names
+  ---
+  duration_ms: 2.175248
+  type: 'test'
+  ...
+# Subtest: registered devices are associated with signed membership, not supplied profile IDs
+ok 104 - registered devices are associated with signed membership, not supplied profile IDs
+  ---
+  duration_ms: 4.815472
+  type: 'test'
+  ...
+# Subtest: only Admin can override device appearance and revoke a device
+ok 105 - only Admin can override device appearance and revoke a device
+  ---
+  duration_ms: 3.113825
+  type: 'test'
+  ...
+# Subtest: revoked registered JWT session cannot read shared state, write or change preferences
+ok 106 - revoked registered JWT session cannot read shared state, write or change preferences
+  ---
+  duration_ms: 7.695702
+  type: 'test'
+  ...
+# Subtest: Admin cannot delete historical profile identities; archive is required
+ok 107 - Admin cannot delete historical profile identities; archive is required
+  ---
+  duration_ms: 2.379761
+  type: 'test'
+  ...
+# Subtest: ordinary member cannot redeem invitation database RPC directly
+ok 108 - ordinary member cannot redeem invitation database RPC directly
+  ---
+  duration_ms: 1.139208
+  type: 'test'
+  ...
+# Subtest: connection invitation is consumed atomically once by the service role
+ok 109 - connection invitation is consumed atomically once by the service role
+  ---
+  duration_ms: 3.171429
+  type: 'test'
+  ...
+# Subtest: combined fresh-install schema matches all ten ordered migrations
+ok 110 - combined fresh-install schema matches all ten ordered migrations
+  ---
+  duration_ms: 89.52287
+  type: 'test'
+  ...
+# Subtest: 005 grants device-link server table privileges explicitly without granting member writes
+ok 111 - 005 grants device-link server table privileges explicitly without granting member writes
+  ---
+  duration_ms: 6.035781
+  type: 'test'
+  ...
+# Subtest: 006 preserves wide compatibility and saves canonical large with Admin isolation
+ok 112 - 006 preserves wide compatibility and saves canonical large with Admin isolation
+  ---
+  duration_ms: 14.085037
+  type: 'test'
+  ...
+# Subtest: 007 ideas install twice; authorized author saves, stale revision and uninvited users rejected
+ok 113 - 007 ideas install twice; authorized author saves, stale revision and uninvited users rejected
+  ---
+  duration_ms: 15.367666
+  type: 'test'
+  ...
+# Subtest: ideas deny another member edits, allow Admin review, reject unsafe attachments
+ok 114 - ideas deny another member edits, allow Admin review, reject unsafe attachments
+  ---
+  duration_ms: 4.75717
+  type: 'test'
+  ...
+# Subtest: 008/009 rerun safely and never grant clients credential access
+ok 115 - 008/009 rerun safely and never grant clients credential access
+  ---
+  duration_ms: 36.825134
+  type: 'test'
+  ...
+# Subtest: phone contacts import is authorized, shared and deduplicated; outsiders see nothing
+ok 116 - phone contacts import is authorized, shared and deduplicated; outsiders see nothing
+  ---
+  duration_ms: 15.553442
+  type: 'test'
+  ...
+# Subtest: saved financial fixtures queue only committed new IDs and retain no secret in facts
+ok 117 - saved financial fixtures queue only committed new IDs and retain no secret in facts
+  ---
+  duration_ms: 42.157245
+  type: 'test'
+  ...
+# Subtest: contact link binds confirmed number; members cannot forge consent; village is not overwritten
+ok 118 - contact link binds confirmed number; members cannot forge consent; village is not overwritten
+  ---
+  duration_ms: 10.766762
+  type: 'test'
+  ...
+# Subtest: only Admin saves Telugu/English message settings with revision conflict protection
+ok 119 - only Admin saves Telugu/English message settings with revision conflict protection
+  ---
+  duration_ms: 5.746076
+  type: 'test'
+  ...
+# Subtest: audited Admin purchase edit recomputes money and stock, preserves ID/before history
+ok 120 - audited Admin purchase edit recomputes money and stock, preserves ID/before history
+  ---
+  duration_ms: 14.373231
+  type: 'test'
+  ...
+# Subtest: insufficient-stock amendment rolls back financial record, revision and audit atomically
+ok 121 - insufficient-stock amendment rolls back financial record, revision and audit atomically
+  ---
+  duration_ms: 9.156019
+  type: 'test'
+  ...
+# Subtest: order amendment preserves reservation math and locks delivered orders; stale versions rejected
+ok 122 - order amendment preserves reservation math and locks delivered orders; stale versions rejected
+  ---
+  duration_ms: 15.117471
+  type: 'test'
+  ...
+# Subtest: legacy008 outbox claim was once-only and service-only before010 disables it
+ok 123 - legacy008 outbox claim was once-only and service-only before010 disables it
+  ---
+  duration_ms: 27.502697
+  type: 'test'
+  ...
+# Subtest: 010 disables old unattended claim and automatic settings without changing financial snapshot
+ok 124 - 010 disables old unattended claim and automatic settings without changing financial snapshot
+  ---
+  duration_ms: 9.057121
+  type: 'test'
+  ...
+# Subtest: reviewed claim requires active shop reviewer, exact current contact+consent, is atomic and audited
+ok 125 - reviewed claim requires active shop reviewer, exact current contact+consent, is atomic and audited
+  ---
+  duration_ms: 15.314143
+  type: 'test'
+  ...
+# Subtest: profile preferences do not inherit another member presentation
+ok 126 - profile preferences do not inherit another member presentation
+  ---
+  duration_ms: 1.332374
+  type: 'test'
+  ...
+# Subtest: calendar work excludes future, completed and cancelled entries and deduplicates orders
+ok 127 - calendar work excludes future, completed and cancelled entries and deduplicates orders
+  ---
+  duration_ms: 7.519921
+  type: 'test'
+  ...
+# Subtest: person lookup matches whole names and Telugu aliases but never substrings
+ok 128 - person lookup matches whole names and Telugu aliases but never substrings
+  ---
+  duration_ms: 1.672592
+  type: 'test'
+  ...
+# Subtest: village grouping trims and provides an Other group
+ok 129 - village grouping trims and provides an Other group
+  ---
+  duration_ms: 1.23212
+  type: 'test'
+  ...
+# Subtest: Windows setup explicitly installs the Electron runtime before checking it or stamping success
+ok 130 - Windows setup explicitly installs the Electron runtime before checking it or stamping success
+  ---
+  duration_ms: 1.53584
+  type: 'test'
+  ...
+1..130
+# tests 130
+# suites 0
+# pass 130
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 15188.016343

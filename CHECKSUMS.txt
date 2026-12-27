@@ -1,0 +1,7 @@
+Wholesale Family3.3.1 / native build8
+
+78eb4108a3c7af7c0537de77f11322e9fcfbb0a42f7b954169caebc3fde24090  Wholesale-Family-3.3.1-Android-UNSIGNED.apk
+
+This APK is unsigned and cannot install directly. Original-key signing is required for a compatible upgrade. Never uninstall/clear unsynced data to bypass signer mismatch.
+SOURCE_SHA256.txt inside the source ZIP lists every packaged source file. The separate CHECKSUMS-3.3.1.txt alongside downloads lists archive hashes (not embedded, to avoid a circular checksum).
+Start with START_HERE_3_3_1.md and TEST_REPORT_3_3_1.md. Historical3.3 reports are not claims about the current source.

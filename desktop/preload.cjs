@@ -1,0 +1,2 @@
+const {contextBridge,ipcRenderer}=require('electron');
+contextBridge.exposeInMainWorld('WholesaleDesktop',Object.freeze({version:()=>ipcRenderer.invoke('app-version'),platform:process.platform,deviceInfo:()=>ipcRenderer.invoke('device-info'),createShortcut:()=>ipcRenderer.invoke('create-desktop-shortcut'),vault:{get:()=>ipcRenderer.invoke('vault-get'),set:data=>ipcRenderer.invoke('vault-set',data),clear:()=>ipcRenderer.invoke('vault-clear')}}));

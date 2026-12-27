@@ -1,0 +1,7 @@
+Check supabase/functions/activity-messages/index.ts
+Check supabase/functions/claude-agent/index.ts
+Check supabase/functions/device-link/index.ts
+Check supabase/functions/document-extract/index.ts
+Check supabase/functions/drive-backup/index.ts
+Check supabase/functions/integration-admin/index.ts
+Check supabase/functions/system-health/index.ts

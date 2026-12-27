@@ -1,0 +1,1 @@
+PASS: Electron launches, local server loads, owner login works, sandbox hides Node, safe IPC returns version, Settings renders.

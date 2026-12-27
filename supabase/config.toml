@@ -1,0 +1,22 @@
+project_id = "wholesale-ecosystem"
+
+[functions.claude-agent]
+# Function itself checks the access token against /auth/v1/user and requires shop membership.
+verify_jwt = false
+
+[functions.document-extract]
+verify_jwt = false
+
+[functions.system-health]
+verify_jwt = false
+
+[functions.drive-backup]
+verify_jwt = false
+
+[functions.device-link]
+verify_jwt = false
+
+[functions.integration-admin]
+verify_jwt = false
+[functions.activity-messages]
+verify_jwt = false

@@ -1,0 +1,10 @@
+Check tests/edge/integrations.test.ts
+running 5 tests from ./tests/edge/integrations.test.ts
+AES-GCM roundtrip is scoped to shop/provider; ciphertext never includes clear credential ... ok (31ms)
+missing deployment master key fails closed ... ok (1ms)
+custom endpoints reject HTTP, localhost, embedded credentials and non-allowlisted hosts before fetching ... ok (5ms)
+review policy rejects old automatic/process, missing approval, ambiguous recipient and oversized drafts ... ok (9ms)
+WhatsApp full-template wording is reviewed, fixed text cannot change; extra unreviewed parts fail closed ... ok (9ms)
+
+ok | 5 passed | 0 failed (97ms)
+

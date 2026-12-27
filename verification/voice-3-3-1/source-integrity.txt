@@ -1,0 +1,4 @@
+Financial engine/store/business/sync/backup/export modules unchanged from pre-update snapshot.
+5/5 prior user-confirmed Windows launcher/support files byte-identical to delivered3.2.
+3/3 workflow YAML files parse.
+58 JavaScript files pass node --check; Python scripts parse.

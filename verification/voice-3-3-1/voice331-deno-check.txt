@@ -1,0 +1,7 @@
+[0m[32mCheck[0m supabase/functions/activity-messages/index.ts
+[0m[32mCheck[0m supabase/functions/claude-agent/index.ts
+[0m[32mCheck[0m supabase/functions/device-link/index.ts
+[0m[32mCheck[0m supabase/functions/document-extract/index.ts
+[0m[32mCheck[0m supabase/functions/drive-backup/index.ts
+[0m[32mCheck[0m supabase/functions/integration-admin/index.ts
+[0m[32mCheck[0m supabase/functions/system-health/index.ts

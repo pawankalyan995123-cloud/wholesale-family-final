@@ -1,0 +1,24 @@
+node_modules/
+test-results/
+.env
+.env.*
+!.env.example
+*.backup
+secrets.env
+
+installers/
+web-bundle/
+android/.gradle/
+android/local.properties
+android/app/build/
+ios/App/App/public/
+build-ios/
+*.keystore
+*.jks
+
+# Private signing and provider setup material
+*.p12
+*.mobileprovision
+key.properties
+google-services.json
+supabase/.temp/

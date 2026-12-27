@@ -1,0 +1,41 @@
+WINDOWS DEPENDENCY REPAIR - COMPLETE GRAPH RESTORED
+
+Root cause: the earlier application-version edit also changed third-party
+lockfile version/range/URL fields from3.0.0 to3.1.0. Fixing only pump and
+path-scurry did not correct env-paths and other affected entries.
+
+Repair: restored the entire original third-party dependency lock graph from
+the pre3.1 source backup. Changed ONLY top-level app version and packages[""].version
+to3.1.0. All third-party metadata, integrity values and tarball URLs are preserved.
+Added a regression test hashing the entire third-party graph.
+
+Checks using the restored lock:
+- npm ci with scripts enabled and an empty npm cache on Linux: PASS,380packages.
+- Separate win32/x64 package fetch/install with empty npm cache and install
+  scripts disabled: PASS,380packages, including @esbuild/win32-x64.
+  This is dependency-fetch evidence, NOT actual Windows execution or Electron
+  Windows binary installation-script validation.
+- Clean-folder Node/PostgreSQL tests:102PASS/0FAIL.
+- Clean-folder web build:PASS.
+- Actual new Windows launcher execution still requires the user's PC.
+
+RETRY STEPS
+1. Close failed setup windows. Keep your existing app/data/backups untouched.
+2. Extract THIS entire ZIP into a NEW permanent folder OUTSIDE OneDrive,
+   e.g. C:\Users\leo99\WholesaleFamily-Clean\wholesale-family-v3.1
+   Do not copy old node_modules into it. Do not reuse the failed install folder.
+3. Keep existing Node24.11.0; no reinstall needed.
+4. Run Install-Windows-Desktop-App-Icon.bat and wait for SETUP COMPLETE.
+5. Run Open-Wholesale-Family.bat or the new desktop shortcut.
+6. Do not move the folder afterwards. Keep the launcher window open while using.
+
+EPERM cleanup means Windows could not remove some failed-install files; OneDrive,
+file locks or security tools may contribute. The old folder is left untouched;
+a new extract avoids having to delete locked files. This does not prove OneDrive
+caused every EPERM. Do not disable security software or run as Administrator as
+a blanket workaround. Send the exact newest log if another failure appears.
+
+Deprecation warnings are separate maintenance concerns, not the E404 cause.
+This patch does not claim those transitive packages have been modernized.
+No financial logic, records or cloud permissions were changed. Do not initialize
+an existing shop again. This is full source+BAT setup, not a bundled Windows EXE.

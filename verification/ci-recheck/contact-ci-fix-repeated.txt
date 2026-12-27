@@ -1,0 +1,15 @@
+
+Running 10 tests using 1 worker
+
+  ✓   1 tests/browser/integrations32.spec.js:25:1 › contacts import reviews shared data, keeps village separate and confirmed links reuse actual phone (mock) (4.3s)
+  ✓   2 tests/browser/integrations32.spec.js:25:1 › contacts import reviews shared data, keeps village separate and confirmed links reuse actual phone (mock) (4.6s)
+  ✓   3 tests/browser/integrations32.spec.js:25:1 › contacts import reviews shared data, keeps village separate and confirmed links reuse actual phone (mock) (4.5s)
+  ✓   4 tests/browser/integrations32.spec.js:25:1 › contacts import reviews shared data, keeps village separate and confirmed links reuse actual phone (mock) (4.4s)
+  ✓   5 tests/browser/integrations32.spec.js:25:1 › contacts import reviews shared data, keeps village separate and confirmed links reuse actual phone (mock) (4.3s)
+  ✓   6 tests/browser/integrations32.spec.js:25:1 › contacts import reviews shared data, keeps village separate and confirmed links reuse actual phone (mock) (4.3s)
+  ✓   7 tests/browser/integrations32.spec.js:25:1 › contacts import reviews shared data, keeps village separate and confirmed links reuse actual phone (mock) (4.3s)
+  ✓   8 tests/browser/integrations32.spec.js:25:1 › contacts import reviews shared data, keeps village separate and confirmed links reuse actual phone (mock) (4.4s)
+  ✓   9 tests/browser/integrations32.spec.js:25:1 › contacts import reviews shared data, keeps village separate and confirmed links reuse actual phone (mock) (4.3s)
+  ✓  10 tests/browser/integrations32.spec.js:25:1 › contacts import reviews shared data, keeps village separate and confirmed links reuse actual phone (mock) (4.4s)
+
+  10 passed (50.0s)

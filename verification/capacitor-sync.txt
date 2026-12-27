@@ -1,0 +1,50 @@
+
+> wholesale-ecosystem@3.3.0 native:sync
+> npm run build:web && npx cap sync && node scripts/patch-native-dependencies.mjs
+
+
+> wholesale-ecosystem@3.3.0 build:web
+> node scripts/build-web.mjs
+
+Built self-contained web-bundle/ with native bridge
+✔ Copying web assets from web-bundle to android/app/src/main/assets/public in 19.36ms
+✔ Creating capacitor.config.json in android/app/src/main/assets in 597.01μs
+✔ copy android in 35.55ms
+✔ Updating Android plugins in 2.49ms
+[info] Found 11 Capacitor plugins for android:
+       @aparajita/capacitor-biometric-auth@10.0.0
+       @aparajita/capacitor-secure-storage@8.0.1
+       @capacitor-community/contacts@8.0.0
+       @capacitor-community/speech-recognition@8.0.0
+       @capacitor-community/text-to-speech@8.0.2
+       @capacitor/device@8.0.3
+       @capacitor/filesystem@8.1.6
+       @capacitor/haptics@8.0.2
+       @capacitor/local-notifications@8.3.1
+       @capacitor/share@8.0.3
+       @capgo/capacitor-printer@8.1.11
+✔ update android in 71.14ms
+✔ Copying web assets from web-bundle to ios/App/App/public in 14.66ms
+✔ Creating capacitor.config.json in ios/App/App in 232.88μs
+✔ copy ios in 55.88ms
+✔ Updating iOS plugins in 2.95ms
+[info] All Capacitor plugins have a Package.swift file and will be included in Package.swift
+[info] Writing Package.swift
+[info] Found 11 Capacitor plugins for ios:
+       @aparajita/capacitor-biometric-auth@10.0.0
+       @aparajita/capacitor-secure-storage@8.0.1
+       @capacitor-community/contacts@8.0.0
+       @capacitor-community/speech-recognition@8.0.0
+       @capacitor-community/text-to-speech@8.0.2
+       @capacitor/device@8.0.3
+       @capacitor/filesystem@8.1.6
+       @capacitor/haptics@8.0.2
+       @capacitor/local-notifications@8.3.1
+       @capacitor/share@8.0.3
+       @capgo/capacitor-printer@8.1.11
+✔ update ios in 30.62ms
+✔ copy web in 8.69ms
+✔ update web in 6.59ms
+[info] Sync finished in 0.275s
+Applied/verified contacts iOS15+ availability guards (requires Xcode runtime verification).
+Configured iOS privacy, Android permissions, versions and application icons

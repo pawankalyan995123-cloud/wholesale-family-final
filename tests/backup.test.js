@@ -1,0 +1,5 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {zipSync,strToU8} from '../js/vendor/fflate.js';import {fullBackup,restoreFull} from '../js/backup.js';
+const map=new Map();globalThis.localStorage={getItem:k=>map.get(k),setItem:(k,v)=>map.set(k,v)};globalThis.confirm=()=>true;const {loadDB}=await import('../js/store.js');
+test('full ZIP backup round trip validates database checksum',async()=>{map.clear();const db=loadDB();const bytes=await fullBackup(db,null);assert.equal(String.fromCharCode(bytes[0],bytes[1]),'PK');const restored=await restoreFull(bytes,null);assert.equal(restored.business.name,db.business.name);});
+test('tampered database backup rejected before restore',async()=>{const bytes=zipSync({'database.json':strToU8('{}'),'manifest.json':strToU8(JSON.stringify({databaseSha256:'wrong',files:[]}))});await assert.rejects(()=>restoreFull(bytes,null),/checksum mismatch/);});
+test('backup missing manifest rejected',async()=>{const bytes=zipSync({'database.json':strToU8('{}')});await assert.rejects(()=>restoreFull(bytes,null),/manifest/);});
