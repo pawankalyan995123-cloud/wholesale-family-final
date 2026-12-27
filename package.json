@@ -49,6 +49,7 @@
     "node": ">=22.12.0"
   },
   "build": {
+    "publish": null,
     "appId": "com.wholesalefamily.ecosystem",
     "productName": "Wholesale Family",
     "directories": {
