@@ -1,4 +1,5 @@
 import {manualWebSpeech} from './manual-speech.js';
+import {manualCloudSpeech,cloudSpeechSupported} from './cloud-speech.js';
 import {preferredVoiceIndex} from './voice.js';
 // AI Agent - Free Voice (Web Speech API) + Claude Gateway (sk-cs4) + Local Fallback Parser
 import { uid, todayStr, calcPurchase, calcOrder, getStock } from "./store.js";
@@ -10,8 +11,21 @@ import { uid, todayStr, calcPurchase, calcOrder, getStock } from "./store.js";
 export function voiceEnabled(){try{return localStorage.getItem('wholesale_voice_enabled')!=='0';}catch{return true;}}
 export function setVoiceEnabled(v){try{localStorage.setItem('wholesale_voice_enabled',v?'1':'0');}catch{} if(!v)stopSpeak();}
 // ---------- Voice: STT (free) ----------
+// Cloud Telugu speech is registered by app.js when a signed-in cloud session
+// exists. Telugu (te-IN) routes here first because several phone recognisers
+// (notably iOS locales without Telugu) silently return nothing for te-IN.
+let cloudSpeechRequest=null,cloudSpeechAvailable=null;
+export function setCloudSpeechRequest(fn,available=null){cloudSpeechRequest=typeof fn==='function'?fn:null;cloudSpeechAvailable=typeof available==='function'?available:null;}
+export function cloudTeluguReady(){return !!(cloudSpeechRequest&&cloudSpeechSupported()&&(!cloudSpeechAvailable||cloudSpeechAvailable()));}
+// Telugu STT engine for the Google-vs-Azure A/B test: Settings > Preferences
+// stores 'azure' or 'google' (default google) in wholesale_stt_engine.
+export function cloudSpeechEngine(){try{return localStorage.getItem('wholesale_stt_engine')==='azure'?'azure':'google';}catch{return 'google';}}
 export function startListening(lang="te-IN", onResult, onError, onEnd,onStatus){
   if(!voiceEnabled()){onError?.('Voice features are OFF in Settings. Type the command instead.');return null;}
+  if(lang==='te-IN'&&cloudTeluguReady()){
+    onStatus?.('Telugu cloud mic — speak, then press Stop / తెలుగు క్లౌడ్ మైక్ — మాట్లాడి Stop నొక్కండి');
+    return manualCloudSpeech(cloudSpeechRequest,onResult,onError,onEnd,onStatus,{engine:cloudSpeechEngine()});
+  }
   if(window.WholesaleNative?.listen){
     const controller=window.WholesaleNative.listen(lang,onResult,onError,onEnd,onStatus);
     // Older native bridges are allowed for typed/manual field dictation, never auto-submit.

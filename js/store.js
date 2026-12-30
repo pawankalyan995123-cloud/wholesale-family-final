@@ -62,7 +62,7 @@ export function saveDB(db){ localStorage.setItem(LS_KEY, JSON.stringify(db)); }
 
 export function loadSettings(){
   const def = {
-    lang:"te", theme:"glass", dark:true,
+    lang:"te", theme:"liquid", dark:true,
     ai:{ baseUrl:"https://api.llmsrelay.com", apiKey:"", model:"claude-sonnet-4-5", useGateway:true },
     supabase:{ url:"", anonKey:"", connected:false },
     gstEnabled:false, keepMonths:12, autoArchive:false,

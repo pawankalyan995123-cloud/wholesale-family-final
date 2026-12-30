@@ -1,7 +1,5 @@
 /*3.3 shared Studio surfaces. Screenshot-inspired, not screenshot content/data. */
-:root[data-design=glass][data-mode=dark]{--bg:#101115;--card:#222328;--card2:#191c24;--text:#f4f4f6;--muted:#a6a9b3;--line:#383a43;--shadow-sm:0 8px 26px #0002}
-:root[data-design=glass][data-mode=light]{--bg:#f4f5f8;--card:#ffffff;--card2:#eef1f7;--text:#20232c;--muted:#656b79;--line:#dde1e9;--shadow-sm:0 5px 24px #18244008}
-:root[data-design=glass] body{background:var(--bg)}
+:root[data-design=liquid] body{background:var(--bg)}
 :root[data-design] .card,:root[data-design] .widget-content,:root[data-design] .modal{background:linear-gradient(180deg,color-mix(in srgb,var(--card) 96%,white 4%) 0,color-mix(in srgb,var(--card) 99%,white 1%) 90px,var(--card) 210px);border:1px solid var(--line);border-radius:var(--surface-radius,22px);box-shadow:var(--shadow-sm)}
 :root[data-design][data-mode=light] .card,:root[data-design][data-mode=light] .widget-content,:root[data-design][data-mode=light] .modal{background:linear-gradient(180deg,#fff,var(--card));}
 :root[data-design] .sidebar{background:color-mix(in srgb,var(--bg) 90%,black 10%);width:240px;padding:22px 14px;border-right:1px solid var(--line)}

@@ -15,8 +15,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans T
 <link rel="stylesheet" href="css/ecosystem.css">
 <link rel="stylesheet" href="css/workspace.css">
 <link rel="stylesheet" href="css/family-ui.css">
-<link rel="stylesheet" href="css/liquid-glass.css">
-<link rel="stylesheet" href="css/reference-glass.css">
 </head>
 <body>
 <div id="ownerGate" class="owner-gate"></div>
@@ -25,10 +23,11 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans T
   <aside id="sidebar" class="sidebar"></aside>
   <main id="main" class="main"></main>
   <nav id="bottomNav" class="bottom-nav"></nav>
+  <button id="micFab" class="mic-fab" title="Voice Assistant">🎤</button>
 </div>
 
 <div id="modalRoot"></div>
-<div id="toastRoot" class="toast-root" role="status" aria-live="polite" aria-atomic="false"></div>
+<div id="toastRoot" class="toast-root"></div>
 <div id="voiceBar" class="voice-bar hidden">
   <span class="voice-dot"></span><span id="voiceBarText">Listening... వింటున్నాను...</span>
   <button id="voiceBarStop" class="btn small">Stop</button>

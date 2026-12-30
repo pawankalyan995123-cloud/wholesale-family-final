@@ -31,7 +31,7 @@ function seed(){
       {id:"c1", name:"Suresh", village:"Ramapuram", phone:"9876543212", address:"", notes:"", createdAt:now},
       {id:"c2", name:"Lakshmi Store", village:"Lakshmi Nagar", phone:"9876543213", address:"", notes:"", createdAt:now},
     ],
-    returns:[],refunds:[],purchases:[], orders:[], payments:[], expenses:[], inventory:[], deliveries:[], reminders:[], documents:[], activity:[], notifications:[], commandDrafts:[], learnedAliases:[], partialDeliveries:[],
+    returns:[],refunds:[],purchases:[], orders:[], payments:[], expenses:[], inventory:[], deliveries:[], reminders:[], documents:[], activity:[], notifications:[],
     monthlySummaries:[], // kept forever even after archive
     inventoryMovements:[],
   };
@@ -40,29 +40,17 @@ function seed(){
 export function loadDB(){
   try{
     const raw = localStorage.getItem(LS_KEY);
-    if(raw){ const db = JSON.parse(raw); if(db && db.business) return normalizeDB(db); }
+    if(raw){ const db = JSON.parse(raw); if(db && db.business) return db; }
   }catch(e){ console.error(e); }
   const db = seed();
   saveDB(db);
   return db;
 }
-export function normalizeDB(db){
- // Additive, backward-compatible defaults. Drafts/aliases/partials live in the
- // existing shop_state snapshot (like returns/refunds) so they sync atomically
- // with the shop revision and never need a destructive schema change.
- if(!Array.isArray(db.commandDrafts))db.commandDrafts=[];
- if(!Array.isArray(db.learnedAliases))db.learnedAliases=[];
- if(!Array.isArray(db.partialDeliveries))db.partialDeliveries=[];
- if(!Array.isArray(db.returns))db.returns=[];
- if(!Array.isArray(db.refunds))db.refunds=[];
- if(db.navDefaults!==undefined&&(!db.navDefaults||typeof db.navDefaults!=='object'||Array.isArray(db.navDefaults)))db.navDefaults=undefined;
- return db;
-}
 export function saveDB(db){ localStorage.setItem(LS_KEY, JSON.stringify(db)); }
 
 export function loadSettings(){
   const def = {
-    lang:"te", theme:"glass", dark:true,
+    lang:"te", theme:"apple", dark:false,
     ai:{ baseUrl:"https://api.llmsrelay.com", apiKey:"", model:"claude-sonnet-4-5", useGateway:true },
     supabase:{ url:"", anonKey:"", connected:false },
     gstEnabled:false, keepMonths:12, autoArchive:false,

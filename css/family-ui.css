@@ -64,16 +64,6 @@
 :root[data-design] .admin-tabs{flex-wrap:wrap;overflow:visible}.admin-tabs .admin-tab{flex:1 1 130px;min-width:0;white-space:normal;line-height:1.6}
 :root[data-design] .settings-simple .card h2{font-size:20px}.settings-simple .card .btn{margin-top:8px}
 /* Rose is an additional Admin-selected theme; existing theme IDs remain untouched. */
-:root[data-design=rose][data-mode=light]{--bg:#fff8f8;--card:#fff;--card2:#fff0f3;--text:#211a1c;--muted:#75616a;--line:#e8d8de;--blue:#4f082f;--accent-text:#fff;--red:#ba1a1a;--green:#15803d;--shadow-sm:0 3px 14px #4f082f06;--family-font:"Commissioner",-apple-system,BlinkMacSystemFont,"Segoe UI","Wholesale Telugu",sans-serif}
-:root[data-design=rose][data-mode=dark]{--bg:#191114;--card:#251e20;--card2:#30282a;--text:#eedfe2;--muted:#c5afb7;--line:#534248;--blue:#ffb0ce;--accent-text:#5b1338;--red:#ffb4ab;--green:#98d689;--shadow-sm:0 4px 20px #0001;--family-font:"Commissioner",-apple-system,BlinkMacSystemFont,"Segoe UI","Wholesale Telugu",sans-serif}
-:root[data-design=rose] body{background:var(--bg)}
-:root[data-design=rose] .card,:root[data-design=rose] .widget-content,:root[data-design=rose] .modal{background:var(--card);border-radius:20px;border-color:var(--line);box-shadow:var(--shadow-sm)}
-:root[data-design=rose] .sidebar{background:var(--card2)}
-:root[data-design=rose] .page-head h1,:root[data-design=rose] .command-welcome h2,:root[data-design=rose] .widget-content h3{font-family:"Crimson Pro",Georgia,"Wholesale Telugu",serif}
-:root[data-design=rose] .command-welcome,:root[data-design=rose] .dashboard-widget[data-widget=briefing] .widget-content{background:radial-gradient(ellipse at 10% 10%,#fec9db55,transparent 65%),radial-gradient(ellipse at 90% 90%,#caffba35,transparent 65%),var(--card)}
-:root[data-design=rose][data-mode=dark] .command-welcome,:root[data-design=rose][data-mode=dark] .dashboard-widget[data-widget=briefing] .widget-content{background:radial-gradient(ellipse at 10% 10%,#6b214560,transparent 65%),var(--card)}
-:root[data-design=rose] .theme-tile[data-preview=rose] .theme-swatch{background:#fff0f3}.theme-tile[data-preview=rose] .theme-swatch i{background:#6b2145}
-:root[data-design=rose] .theme-tile[data-preview=rose]{border-color:#944267}
 @media(min-width:901px){:root[data-design] .bottom-nav{display:none}}
 @media(max-width:1100px) and (min-width:901px){:root[data-design] .main{padding-inline:20px}:root[data-design] .dashboard-surface .widget-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.command-welcome{flex-wrap:wrap}.workspace-pillars .pillar-chip:last-child{margin-left:0}}
 @media(max-width:900px){

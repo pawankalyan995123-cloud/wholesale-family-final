@@ -3,15 +3,8 @@ import {preferredVoiceIndex} from './voice.js';
 // AI Agent - Free Voice (Web Speech API) + Claude Gateway (sk-cs4) + Local Fallback Parser
 import { uid, todayStr, calcPurchase, calcOrder, getStock } from "./store.js";
 
-// ---------- Voice gate ----------
-// The authoritative setting is the member preference `voiceEnabled` (synced like
-// other prefs, default ON). This localStorage mirror lets speech entry points
-// fail closed before preferences finish loading. Typing is never affected.
-export function voiceEnabled(){try{return localStorage.getItem('wholesale_voice_enabled')!=='0';}catch{return true;}}
-export function setVoiceEnabled(v){try{localStorage.setItem('wholesale_voice_enabled',v?'1':'0');}catch{} if(!v)stopSpeak();}
 // ---------- Voice: STT (free) ----------
 export function startListening(lang="te-IN", onResult, onError, onEnd,onStatus){
-  if(!voiceEnabled()){onError?.('Voice features are OFF in Settings. Type the command instead.');return null;}
   if(window.WholesaleNative?.listen){
     const controller=window.WholesaleNative.listen(lang,onResult,onError,onEnd,onStatus);
     // Older native bridges are allowed for typed/manual field dictation, never auto-submit.
@@ -24,7 +17,6 @@ export function startListening(lang="te-IN", onResult, onError, onEnd,onStatus){
 
 // ---------- Voice: TTS (free) ----------
 export function speak(text, lang="te-IN", rate=0.95){
-  if(!voiceEnabled())return;
   try{
     if(window.WholesaleNative){window.WholesaleNative.speak(text,lang,rate).catch(e=>{console.warn('Native voice:',e.message);window.dispatchEvent(new CustomEvent('briefing-error',{detail:e.message}));});return;}
     if(!("speechSynthesis" in window)) return;
@@ -47,9 +39,7 @@ export const AGENT_TOOLS = [
   {name:"add_reminder", description:"Create reminder. Requires text and due date. Future payment intention goes here, NOT as payment.", input_schema:{type:"object", properties:{text:{type:"string"}, dueDate:{type:"string"}, priority:{type:"string"}}, required:[]}},
   {name:"get_summary", description:"Get daily/monthly summary. No params.", input_schema:{type:"object", properties:{period:{type:"string", enum:["today","month"]}}}},
   {name:"check_stock", description:"Check stock for product. Requires product name.", input_schema:{type:"object", properties:{productName:{type:"string"}}, required:["productName"]}},
-  {name:"open_party", description:"Open an existing customer/vendor profile and history (read-only navigation). Never creates a party. Use for commands like 'Ramu Vijayawada records'.", input_schema:{type:"object", properties:{name:{type:"string"}, village:{type:"string"}, kind:{type:"string",enum:["vendor","customer",""]}}, required:["name"]}},
-  {name:"navigate", description:"Navigate to a section. Section names: dashboard, purchases, orders, inventory, products, customers, vendors, accounts, deliveries, reminders, reports, documents, settings, contacts, messages, calendar, drafts, schedule, activityCenter, people.", input_schema:{type:"object", properties:{section:{type:"string"}}, required:["section"]}},
-  {name:"show_focused_results", description:"Show a focused result list instead of navigating. Kinds: todayTransactions, todayPayments, todayOrders, todayPurchases, todayExpenses, upcomingDeliveries, personPayments, personHistory, outstanding, lowStock. For a person results request include personKind (vendor/customer), personId only if already known, title and subtitle.", input_schema:{type:"object", properties:{kind:{type:"string",enum:["todayTransactions","todayPayments","todayOrders","todayPurchases","todayExpenses","upcomingDeliveries","personPayments","personHistory","outstanding","lowStock"]},title:{type:"string"},subtitle:{type:"string"},personKind:{type:"string",enum:["vendor","customer"]},personId:{type:"string"}}, required:["kind"]}},
+  {name:"navigate", description:"Navigate to a section. Section names: dashboard, purchases, orders, inventory, products, customers, vendors, accounts, deliveries, reminders, reports, documents, settings.", input_schema:{type:"object", properties:{section:{type:"string"}}, required:["section"]}},
 ];
 
 // ---------- Local Fallback Parser (works without key, for demo/testing) ----------

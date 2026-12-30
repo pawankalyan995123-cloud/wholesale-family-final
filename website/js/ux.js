@@ -2,7 +2,7 @@
 export const DEFAULT_PINS=['dashboard','purchases','orders'];
 export function profilePreferences(settings,owner){
  const p=settings.profiles?.[owner.id]||{};
- return {lang:p.lang||owner.lang||'en',theme:p.theme||'glass',dark:p.dark!==undefined?!!p.dark:true,accent:p.accent,glass:p.glass,themeMode:p.themeMode,display:p.display,accessibility:p.accessibility,pins:Array.isArray(p.pins)?[...new Set(p.pins)]:[...DEFAULT_PINS]};
+ return {lang:p.lang||owner.lang||'en',theme:p.theme||'apple',dark:!!p.dark,pins:Array.isArray(p.pins)?[...new Set(p.pins)]:[...DEFAULT_PINS]};
 }
 export function calendarWork(db,date){
  return [

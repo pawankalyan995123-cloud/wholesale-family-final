@@ -50,11 +50,11 @@ test('admin advanced Settings retains legacy theme/GST controls and saves them t
   await expect(page.locator('#set_dark')).toBeVisible();
   await expect(page.locator('#set_gst')).toBeVisible();
 
-  await page.selectOption('#set_theme','teal');
+  await page.selectOption('#set_theme','fernly');
   await page.check('#set_dark');
   await page.uncheck('#set_gst');
   await page.evaluate(()=>window.__saveLangTheme());
-  await expect(page.locator('html')).toHaveAttribute('data-design','teal');
+  await expect(page.locator('html')).toHaveAttribute('data-design','fernly');
   await expect(page.locator('html')).toHaveAttribute('data-mode','dark');
   const db=await page.evaluate(()=>JSON.parse(localStorage.getItem('wholesale_ecosystem_v1')));
   expect(db.business.gstEnabled).toBe(false);
@@ -62,7 +62,7 @@ test('admin advanced Settings retains legacy theme/GST controls and saves them t
 
 test('mobile dock has five positions with a dedicated command button that opens the assistant without voice',async({page})=>{
   await page.setViewportSize({width:390,height:844});
-  await page.addInitScript(()=>{window.micStarts=0;window.WholesaleNative={platform:'ios',speak:async()=>{},listen:()=>{window.micStarts++;return new Promise(()=>{});},stopListening:()=>{}};});
+  await page.addInitScript(()=>{window.micStarts=0;try{localStorage.setItem('wholesale_center_btn','command')}catch{};window.WholesaleNative={platform:'ios',speak:async()=>{},listen:()=>{window.micStarts++;return new Promise(()=>{});},stopListening:()=>{}};});
   await member(page);
   await page.evaluate(()=>window.__nav('dashboard'));
   await expect(page.locator('#bottomNav button')).toHaveCount(5);

@@ -1,0 +1,58 @@
+/* Redesign 4.0 — voice orb overlay, bottom-sheet review, top-bar actions,
+   dock mic button, theme hero tiles. Loaded last so it wins ties. */
+
+/* ---------- top-right More / Settings ---------- */
+#topBarActions{position:fixed;top:calc(10px + env(safe-area-inset-top));right:12px;z-index:60;display:flex;gap:8px}
+#topBarActions button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:19px;line-height:1;box-shadow:var(--shadow-sm);cursor:pointer;display:flex;align-items:center;justify-content:center}
+#topBarActions button:active{transform:scale(.94)}
+.page-head{padding-right:104px}
+
+/* ---------- dock centre mic ---------- */
+.dock-orb-blob{display:block;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 32%,rgba(255,255,255,.85),transparent 42%),var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 22%,transparent);animation:orbBlobPulse 2.6s ease-in-out infinite}
+@keyframes orbBlobPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+
+/* ---------- voice orb overlay ---------- */
+.voice-orb-overlay{position:fixed;inset:0;z-index:1200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:calc(24px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left));background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);animation:orbFadeIn .25s ease both}
+.voice-orb-overlay.hidden{display:none!important}
+body:has(.voice-orb-overlay:not(.hidden)) .voice-bar{display:none!important}
+@keyframes orbFadeIn{from{opacity:0}to{opacity:1}}
+.orb-close{position:absolute;top:calc(14px + env(safe-area-inset-top));right:calc(14px + env(safe-area-inset-right));width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:17px;cursor:pointer;box-shadow:var(--shadow-sm)}
+.orb-stage{display:flex;align-items:center;justify-content:center}
+#voiceOrbCanvas{width:min(64vw,300px);height:auto;aspect-ratio:1/1}
+.orb-state-label{font-size:16px;font-weight:700;letter-spacing:.03em;color:var(--text)}
+.orb-words{min-height:54px;max-height:24dvh;overflow-y:auto;max-width:580px;width:100%;text-align:center;color:var(--muted);font-size:17px;line-height:1.5;margin:0;padding:2px 10px;overflow-wrap:anywhere}
+.orb-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:100%;max-width:480px}
+.orb-actions .btn{flex:1 1 140px;min-height:50px;border-radius:999px;font-size:16px}
+
+/* ---------- bottom-sheet review ---------- */
+#confirmArea:has(.confirm-card)::before{content:"";position:fixed;inset:0;background:rgba(12,10,8,.48);z-index:79}
+#confirmArea .confirm-card{position:fixed;left:0;right:0;bottom:0;margin-inline:auto;max-width:700px;z-index:80;max-height:86dvh;overflow-y:auto;overscroll-behavior:contain;border-radius:26px 26px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom));background:var(--card);color:var(--text);border:1px solid var(--line);border-bottom:none;box-shadow:0 -14px 44px rgba(0,0,0,.28);animation:reviewSheetUp .38s cubic-bezier(.22,1,.36,1) both}
+@keyframes reviewSheetUp{from{transform:translateY(103%)}to{transform:translateY(0)}}
+.sheet-handle{width:44px;height:5px;border-radius:99px;background:color-mix(in srgb,var(--muted) 45%,transparent);margin:4px auto 10px}
+#confirmArea .confirm-card h3{margin:2px 0 4px;font-size:19px}
+#confirmArea .confirm-row{display:grid;grid-template-columns:104px 1fr auto;gap:10px;align-items:center;padding:9px 2px;border-bottom:1px solid var(--line)}
+#confirmArea .confirm-row>span{font-size:13px;font-weight:600;color:var(--muted);overflow-wrap:anywhere}
+.review-input{min-width:0;width:100%;min-height:42px;padding:9px 11px;border-radius:11px;border:1px solid var(--line);background:var(--card2);color:var(--text);font-size:15px}
+.review-input:focus{outline:2px solid var(--blue);outline-offset:1px}
+.review-mic{width:42px;height:42px;border-radius:50%!important;padding:0!important;font-size:16px;flex:none}
+#confirmArea .confirm-row.missing .review-input{border-color:#d92d20;box-shadow:0 0 0 3px rgba(217,45,32,.14)}
+#confirmArea .confirm-row.missing>span{color:#b42318}
+.review-missing-note{grid-column:1/-1;color:#b42318;font-size:12px;font-weight:600}
+.review-actions{flex-wrap:wrap}
+.review-actions .btn{flex:1 1 130px;min-height:48px;border-radius:999px}
+
+@media (prefers-reduced-motion:reduce){#confirmArea .confirm-card,.voice-orb-overlay,.dock-orb-blob{animation:none!important}}
+
+/* ---------- theme hero tiles (dashboard briefing) ---------- */
+:root[data-design=corbel] .dashboard-widget[data-widget=briefing] .widget-content{background:#171512;color:#f5f2ec;border-color:#171512}
+:root[data-design=corbel][data-mode=dark] .dashboard-widget[data-widget=briefing] .widget-content{background:#000;color:#f5f2ec;border-color:#000}
+:root[data-design=fernly] .dashboard-widget[data-widget=briefing] .widget-content{background:linear-gradient(150deg,#14532d,#1d7347);color:#eafaf0;border-color:#14532d}
+:root[data-design=liquid] .dashboard-widget[data-widget=briefing] .widget-content{background:radial-gradient(120% 140% at 85% 0%,rgba(255,179,92,.35),transparent 55%),linear-gradient(150deg,#2b1a0e,#171009);color:#fff4e8;border-color:#2b1a0e}
+
+/* ---------- theme picker tiles ---------- */
+.theme-tile[data-preview=corbel] .theme-swatch{background:#eef0ee}
+.theme-tile[data-preview=corbel] .theme-swatch i{background:#191917}
+.theme-tile[data-preview=fernly] .theme-swatch{background:#eef7f1}
+.theme-tile[data-preview=fernly] .theme-swatch i{background:#1d7347}
+.theme-tile[data-preview=liquid] .theme-swatch{background:#fff4e8}
+.theme-tile[data-preview=liquid] .theme-swatch i{background:#ff9b45}

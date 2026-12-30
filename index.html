@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Wholesale Ecosystem - హోల్‌సేల్ ఈకోసిస్టమ్</title>
-<meta name="theme-color" content="#0071e3">
+<meta name="theme-color" content="#171009">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
 /* Critical inline fallback so preview never looks broken */
@@ -17,11 +17,13 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans T
 <link rel="stylesheet" href="css/family-ui.css">
 <link rel="stylesheet" href="css/liquid-glass.css">
 <link rel="stylesheet" href="css/reference-glass.css">
+<link rel="stylesheet" href="css/orb-review.css">
 </head>
 <body>
 <div id="ownerGate" class="owner-gate"></div>
 
 <div id="appShell" class="app-shell hidden">
+<div id="topBarActions"><button type="button" onclick="window.__moreNav()" aria-label="More" title="More">⋯</button><button type="button" onclick="window.__nav('settings')" aria-label="Settings" title="Settings">⚙</button></div>
   <aside id="sidebar" class="sidebar"></aside>
   <main id="main" class="main"></main>
   <nav id="bottomNav" class="bottom-nav"></nav>
@@ -32,6 +34,16 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans T
 <div id="voiceBar" class="voice-bar hidden">
   <span class="voice-dot"></span><span id="voiceBarText">Listening... వింటున్నాను...</span>
   <button id="voiceBarStop" class="btn small">Stop</button>
+</div>
+<div id="voiceOrbOverlay" class="voice-orb-overlay hidden" role="dialog" aria-modal="true" aria-label="Voice command">
+  <button type="button" class="orb-close" onclick="window.__closeVoiceOrb()" aria-label="Close voice">✕</button>
+  <div class="orb-stage"><canvas id="voiceOrbCanvas" width="260" height="260"></canvas></div>
+  <div id="orbStateLabel" class="orb-state-label">Listening</div>
+  <p id="orbWords" class="orb-words" aria-live="polite"></p>
+  <div class="orb-actions">
+    <button type="button" class="btn" id="orbStopBtn" onclick="window.__orbStop()">Stop</button>
+    <button type="button" class="btn secondary" onclick="window.__orbCancel()">Cancel</button>
+  </div>
 </div>
 
 <script src="js/native.js"></script>
